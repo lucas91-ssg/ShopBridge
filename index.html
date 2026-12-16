@@ -2,215 +2,344 @@
 <html lang="fil">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ShopBridge — Commerce OS para sa Pilipinas</title>
-<meta name="description" content="Offline-first, COD-first commerce platform for Filipino sellers. Messenger/Viber checkout, Barangay addresses, NPC-compliant.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e27'/><text x='50' y='68' font-size='50' text-anchor='middle'>🛍️</text></svg>">
+<meta name="description" content="Filipino-native marketplace. COD, GCash, Maya. Barangay addresses. NPC-compliant.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='55' text-anchor='middle'>🛒</text></svg>">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --primary:#6366f1;--secondary:#8b5cf6;--accent:#06b6d4;
-  --bg:#0a0e27;--surface:rgba(255,255,255,0.05);--surface-hover:rgba(255,255,255,0.1);
-  --text:#f8fafc;--text-muted:#94a3b8;--success:#10b981;--warning:#f59e0b;--error:#ef4444;
+  --primary:#6366f1;--primary-dark:#4f46e5;--secondary:#8b5cf6;--accent:#06b6d4;
+  --success:#10b981;--warning:#f59e0b;--error:#ef4444;--info:#3b82f6;
+  --bg:#f8fafc;--surface:#ffffff;--surface-2:#f1f5f9;--surface-3:#e2e8f0;
+  --text:#0f172a;--text-2:#475569;--text-3:#94a3b8;
+  --border:#e2e8f0;--shadow:0 4px 12px rgba(0,0,0,0.08);--shadow-lg:0 12px 32px rgba(0,0,0,0.12);
   --gradient:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%);
-  --shadow-3d:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(99,102,241,0.3);
-  --shadow-card:0 10px 30px rgba(0,0,0,0.3),0 0 20px rgba(99,102,241,0.1);
+  --radius:12px;--radius-lg:16px;
 }
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
-@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(99,102,241,0.5)}50%{box-shadow:0 0 40px rgba(139,92,246,0.8)}}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+[data-theme="dark"]{
+  --bg:#0a0e27;--surface:#131a3a;--surface-2:#1e2746;--surface-3:#2a3558;
+  --text:#f1f5f9;--text-2:#cbd5e1;--text-3:#64748b;
+  --border:#2a3558;--shadow:0 4px 12px rgba(0,0,0,0.4);--shadow-lg:0 12px 32px rgba(0,0,0,0.6);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;transition:background 0.3s,color 0.3s}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px}
+a{color:var(--primary);text-decoration:none}
 
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-
-/* Splash Screen */
-#splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s,visibility 0.8s}
+/* Splash */
+#splash{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s,visibility 0.6s}
 #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-logo{font-size:100px;animation:float 3s ease-in-out infinite;margin-bottom:20px;filter:drop-shadow(0 0 30px rgba(99,102,241,0.6))}
-.splash-title{font-size:42px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px;letter-spacing:-1px}
-.splash-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:40px}
-.splash-loader{width:200px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
-.splash-loader-bar{height:100%;background:var(--gradient);animation:shimmer 2s infinite;background-size:200% 100%}
+.splash-logo{font-size:90px;animation:float 2.5s ease-in-out infinite;margin-bottom:16px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.splash-title{font-size:36px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.splash-sub{font-size:14px;color:var(--text-2);margin-bottom:32px}
+.splash-loader{width:180px;height:4px;background:var(--surface-3);border-radius:2px;overflow:hidden}
+.splash-loader-bar{height:100%;background:var(--gradient);animation:shimmer 1.5s infinite;background-size:200% 100%}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
 
-/* Demo Banner */
-.demo-banner{background:linear-gradient(90deg,var(--warning),var(--error));color:white;text-align:center;padding:12px;font-weight:700;font-size:13px;position:sticky;top:0;z-index:101;box-shadow:0 4px 20px rgba(245,158,11,0.4)}
+/* Demo banner */
+.demo-banner{background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;text-align:center;padding:10px 16px;font-size:12px;font-weight:700;position:sticky;top:0;z-index:100;letter-spacing:0.3px}
 
 /* Header */
-header{position:sticky;top:0;z-index:100;background:rgba(10,14,39,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.1);padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
-#menuBtn{width:40px;height:40px;border:none;background:var(--surface);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;transition:all 0.3s}
-#menuBtn:hover{background:var(--surface-hover);transform:scale(1.05)}
-#menuBtn span{width:20px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
+header{position:sticky;top:0;z-index:99;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);transition:background 0.3s}
+#backBtn{width:36px;height:36px;display:none;align-items:center;justify-content:center;background:var(--surface-2);border-radius:10px;font-size:18px;transition:all 0.2s}
+#backBtn:hover{background:var(--surface-3)}
+#backBtn.show{display:flex}
+#menuBtn{width:36px;height:36px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:var(--surface-2);border-radius:10px;transition:all 0.2s}
+#menuBtn:hover{background:var(--surface-3)}
+#menuBtn span{width:18px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
 #menuBtn.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 #menuBtn.active span:nth-child(2){opacity:0}
 #menuBtn.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.logo{font-size:22px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.5px}
-.logo span{color:var(--text)}
-.search-bar{flex:1;max-width:400px;position:relative}
-.search-bar input{width:100%;padding:10px 16px 10px 40px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text);font-size:14px;transition:all 0.3s}
-.search-bar input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.2)}
-.search-bar::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.lang-select{padding:8px 12px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--text);font-size:13px;cursor:pointer}
-.cart-btn{position:relative;width:40px;height:40px;background:var(--surface);border:none;border-radius:12px;cursor:pointer;font-size:18px;transition:all 0.3s}
-.cart-btn:hover{background:var(--surface-hover);transform:scale(1.05)}
-.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--error);color:white;font-size:10px;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite}
+.logo{font-size:20px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.logo-cart{margin-right:4px}
+.search-wrap{flex:1;max-width:420px;position:relative}
+.search-wrap input{width:100%;padding:9px 14px 9px 36px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;transition:all 0.2s}
+.search-wrap input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.15)}
+.search-wrap::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;opacity:0.6}
+.header-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-radius:10px;font-size:16px;position:relative;transition:all 0.2s}
+.icon-btn:hover{background:var(--surface-3);transform:scale(1.05)}
+.cart-count{position:absolute;top:-3px;right:-3px;background:var(--error);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.lang-select{padding:7px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
 
 /* Sidebar */
-#sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;background:rgba(10,14,39,0.98);backdrop-filter:blur(20px);border-right:1px solid rgba(255,255,255,0.1);z-index:99;transform:translateX(-100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);overflow-y:auto;box-shadow:10px 0 40px rgba(0,0,0,0.5)}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--surface);border-right:1px solid var(--border);z-index:98;transform:translateX(-100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);overflow-y:auto;box-shadow:var(--shadow-lg)}
 #sidebar.open{transform:translateX(0)}
-.sidebar-header{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1)}
-.sidebar-logo{font-size:24px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sidebar-nav{padding:12px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;cursor:pointer;transition:all 0.3s;margin-bottom:4px;color:var(--text-muted);font-weight:500}
-.nav-item:hover{background:var(--surface-hover);color:var(--text);transform:translateX(4px)}
-.nav-item.active{background:var(--gradient);color:white;box-shadow:0 8px 24px rgba(99,102,241,0.3)}
-.nav-item .icon{font-size:20px}
-.sidebar-footer{padding:20px;border-top:1px solid rgba(255,255,255,0.1);font-size:11px;color:var(--text-muted);text-align:center}
+.sidebar-head{padding:18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.sidebar-head .logo{font-size:22px}
+#sidebarClose{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-radius:8px;font-size:16px}
+.sidebar-user{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sidebar-user-img{width:40px;height:40px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;overflow:hidden}
+.sidebar-user-img img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-info{flex:1;min-width:0}
+.sidebar-user-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-user-role{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.5px}
+.sidebar-nav{padding:10px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:10px;cursor:pointer;transition:all 0.2s;margin-bottom:3px;color:var(--text-2);font-size:13px;font-weight:500}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--gradient);color:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.3)}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.nav-section{padding:14px 18px 6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1px}
+.sidebar-foot{padding:14px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text-3);text-align:center}
 
 /* Overlay */
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:98;opacity:0;visibility:hidden;transition:all 0.3s}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(3px);z-index:97;opacity:0;visibility:hidden;transition:all 0.3s}
 #overlay.show{opacity:1;visibility:visible}
 
-/* Main Content */
-main{max-width:1200px;margin:0 auto;padding:20px}
-.page{display:none;animation:fadeIn 0.5s}
+/* Main */
+main{max-width:1200px;margin:0 auto;padding:16px}
+.page{display:none;animation:fadeIn 0.35s}
 .page.active{display:block}
-.page-header{margin-bottom:24px}
-.page-title{font-size:32px;font-weight:900;margin-bottom:8px;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-.page-subtitle{color:var(--text-muted);font-size:14px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-head{margin-bottom:18px}
+.page-title{font-size:24px;font-weight:900;margin-bottom:4px;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-sub{color:var(--text-2);font-size:13px}
 
 /* Cards */
-.card{background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;margin-bottom:16px;transition:all 0.3s;box-shadow:var(--shadow-card)}
-.card:hover{background:var(--surface-hover);transform:translateY(-4px);box-shadow:var(--shadow-3d)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:14px;box-shadow:var(--shadow);transition:all 0.2s}
+.card:hover{box-shadow:var(--shadow-lg)}
 
-/* Product Grid */
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.product-card{background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);cursor:pointer;position:relative}
-.product-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-3d);border-color:var(--primary)}
-.product-image{width:100%;height:220px;object-fit:cover;transition:transform 0.4s}
-.product-card:hover .product-image{transform:scale(1.1)}
-.product-info{padding:16px}
-.product-name{font-size:16px;font-weight:700;margin-bottom:8px}
-.product-price{font-size:22px;font-weight:900;color:var(--accent);margin-bottom:8px;text-shadow:0 0 20px rgba(6,182,212,0.5)}
-.product-stock{font-size:12px;color:var(--text-muted);margin-bottom:12px}
-.add-btn{width:100%;padding:12px;background:var(--gradient);border:none;border-radius:10px;color:white;font-weight:700;cursor:pointer;transition:all 0.3s;font-size:14px}
-.add-btn:hover{transform:scale(1.02);box-shadow:0 8px 20px rgba(99,102,241,0.4)}
+/* Product grid */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+@media(min-width:640px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+@media(min-width:1024px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.25s;box-shadow:var(--shadow)}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.product-img-wrap{position:relative;width:100%;aspect-ratio:1;background:var(--surface-2);overflow:hidden}
+.product-img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.product-card:hover .product-img{transform:scale(1.08)}
+.product-badge{position:absolute;top:8px;left:8px;background:var(--gradient);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:0.3px}
+.product-info{padding:10px}
+.product-name{font-size:13px;font-weight:700;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;min-height:34px}
+.product-price{font-size:17px;font-weight:900;color:var(--primary);margin-bottom:4px}
+.product-rating{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--warning);margin-bottom:6px}
+.product-rating span{color:var(--text-3);font-weight:500}
+.product-seller{font-size:10px;color:var(--text-3);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add-btn{width:100%;padding:8px;background:var(--gradient);color:#fff;border-radius:8px;font-size:12px;font-weight:700;transition:all 0.2s}
+.add-btn:hover{transform:scale(1.02);box-shadow:0 4px 12px rgba(99,102,241,0.3)}
 .add-btn:active{transform:scale(0.98)}
 
-/* Category Pills */
-.categories{display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:20px}
-.category-pill{padding:10px 20px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:600;transition:all 0.3s}
-.category-pill:hover{background:var(--surface-hover);transform:translateY(-2px)}
-.category-pill.active{background:var(--gradient);border-color:transparent;color:white;box-shadow:0 8px 20px rgba(99,102,241,0.3)}
+/* Categories */
+.categories{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:14px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat-pill{padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;transition:all 0.2s;color:var(--text-2)}
+.cat-pill:hover{background:var(--surface-2);color:var(--text)}
+.cat-pill.active{background:var(--gradient);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.3)}
 
 /* Forms */
-.form-group{margin-bottom:16px}
-.form-label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-muted)}
-.form-input{width:100%;padding:12px 16px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text);font-size:14px;transition:all 0.3s}
-.form-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.2)}
-.form-select{width:100%;padding:12px 16px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text);font-size:14px;cursor:pointer}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-2)}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;transition:all 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.12);background:var(--surface)}
+.form-textarea{min-height:100px;resize:vertical;font-family:inherit}
+.form-hint{font-size:11px;color:var(--text-3);margin-top:4px}
+.form-error{font-size:11px;color:var(--error);margin-top:4px;display:none}
+.form-error.show{display:block}
 
 /* Buttons */
-.btn{padding:12px 24px;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary{background:var(--gradient);color:white}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(99,102,241,0.4)}
-.btn-secondary{background:var(--surface);color:var(--text);border:1px solid rgba(255,255,255,0.1)}
-.btn-secondary:hover{background:var(--surface-hover)}
-.btn-success{background:var(--success);color:white}
+.btn{padding:10px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none}
+.btn-primary{background:var(--gradient);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(99,102,241,0.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface-3)}
+.btn-success{background:var(--success);color:#fff}
+.btn-danger{background:var(--error);color:#fff}
 .btn-block{width:100%}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
 
-/* Cart Items */
-.cart-item{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surface);border-radius:12px;margin-bottom:8px;box-shadow:var(--shadow-card)}
-.cart-item-image{width:60px;height:60px;border-radius:10px;overflow:hidden}
-.cart-item-image img{width:100%;height:100%;object-fit:cover}
-.cart-item-info{flex:1}
-.cart-item-name{font-weight:700;margin-bottom:4px}
-.cart-item-price{color:var(--accent);font-weight:900}
-.cart-item-qty{display:flex;align-items:center;gap:8px}
-.qty-btn{width:28px;height:28px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:8px;cursor:pointer;color:var(--text);font-weight:700;transition:all 0.2s}
-.qty-btn:hover{background:var(--surface-hover);transform:scale(1.1)}
-.cart-total{font-size:28px;font-weight:900;color:var(--success);text-align:right;margin:20px 0;text-shadow:0 0 20px rgba(16,185,129,0.5)}
+/* Product detail */
+.product-detail{display:grid;gap:16px}
+@media(min-width:768px){.product-detail{grid-template-columns:1.2fr 1fr;gap:24px}}
+.pd-gallery{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.pd-main-img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--surface-2)}
+.pd-thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:var(--surface)}
+.pd-thumb{width:60px;height:60px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:all 0.2s}
+.pd-thumb.active{border-color:var(--primary)}
+.pd-thumb img{width:100%;height:100%;object-fit:cover}
+.pd-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius)}
+.pd-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow)}
+.pd-title{font-size:22px;font-weight:900;margin-bottom:8px;line-height:1.3}
+.pd-rating{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px}
+.pd-stars{color:var(--warning);font-size:16px;letter-spacing:1px}
+.pd-rating-count{color:var(--text-3);font-size:12px}
+.pd-price{font-size:32px;font-weight:900;color:var(--primary);margin-bottom:12px}
+.pd-price-old{font-size:16px;color:var(--text-3);text-decoration:line-through;margin-left:8px;font-weight:500}
+.pd-seller{display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface-2);border-radius:10px;margin-bottom:14px}
+.pd-seller-img{width:36px;height:36px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.pd-seller-name{font-weight:700;font-size:13px}
+.pd-seller-badge{font-size:10px;color:var(--success);font-weight:600}
+.pd-desc{color:var(--text-2);font-size:13px;line-height:1.7;margin-bottom:14px;white-space:pre-wrap}
+.pd-stock{font-size:12px;color:var(--text-3);margin-bottom:14px}
+.pd-stock.low{color:var(--warning);font-weight:600}
+.pd-actions{display:flex;gap:8px;margin-bottom:14px}
+.pd-actions .btn{flex:1}
+.pd-qty{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pd-qty-label{font-size:12px;color:var(--text-2);font-weight:600}
+.pd-qty-ctrl{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:8px;padding:4px}
+.pd-qty-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:6px;font-weight:700;font-size:16px;transition:all 0.2s}
+.pd-qty-btn:hover{background:var(--surface-3)}
+.pd-qty-val{min-width:24px;text-align:center;font-weight:700;font-size:14px}
 
-/* Checkout Channels */
-.channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}
-.channel-option{padding:20px;background:var(--surface);border:2px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;cursor:pointer;transition:all 0.3s}
-.channel-option:hover{border-color:var(--primary);background:var(--surface-hover);transform:translateY(-4px)}
-.channel-option.selected{border-color:var(--primary);background:rgba(99,102,241,0.1);box-shadow:0 0 20px rgba(99,102,241,0.3)}
-.channel-icon{font-size:32px;margin-bottom:8px}
-.channel-name{font-size:13px;font-weight:600}
+/* Reviews */
+.reviews-section{margin-top:20px}
+.reviews-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.reviews-title{font-size:18px;font-weight:800}
+.reviews-summary{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:14px;background:var(--surface-2);border-radius:12px;margin-bottom:14px}
+@media(max-width:640px){.reviews-summary{grid-template-columns:1fr}}
+.reviews-avg{text-align:center}
+.reviews-avg-num{font-size:42px;font-weight:900;color:var(--primary);line-height:1}
+.reviews-avg-stars{color:var(--warning);font-size:14px;margin:4px 0}
+.reviews-avg-count{font-size:11px;color:var(--text-3)}
+.reviews-bars{display:flex;flex-direction:column;gap:4px}
+.review-bar-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.review-bar-label{width:16px;color:var(--text-3)}
+.review-bar-track{flex:1;height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden}
+.review-bar-fill{height:100%;background:var(--warning);border-radius:3px}
+.review-bar-count{width:30px;text-align:right;color:var(--text-3)}
+.review-item{padding:12px;border-bottom:1px solid var(--border)}
+.review-item:last-child{border-bottom:none}
+.review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.review-user-img{width:32px;height:32px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;overflow:hidden}
+.review-user-img img{width:100%;height:100%;object-fit:cover}
+.review-user-name{font-weight:700;font-size:13px}
+.review-date{font-size:11px;color:var(--text-3);margin-left:auto}
+.review-stars{color:var(--warning);font-size:13px;margin-bottom:6px}
+.review-text{font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:8px}
+.review-actions{display:flex;gap:12px;font-size:11px;color:var(--text-3)}
+.review-action{display:flex;align-items:center;gap:4px;cursor:pointer;transition:color 0.2s}
+.review-action:hover{color:var(--primary)}
+.review-action.liked{color:var(--primary);font-weight:600}
+.review-form{padding:14px;background:var(--surface-2);border-radius:12px;margin-top:14px}
+.review-form-title{font-weight:700;font-size:14px;margin-bottom:10px}
+.review-stars-input{display:flex;gap:4px;margin-bottom:10px;font-size:24px;cursor:pointer}
+.review-stars-input span{color:var(--surface-3);transition:color 0.2s}
+.review-stars-input span.active{color:var(--warning)}
+.review-stars-input span:hover{color:var(--warning)}
 
-/* Order Preview */
-.order-preview{background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:16px 0;font-family:monospace;font-size:13px;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+/* Cart */
+.cart-item{display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.cart-item-img{width:70px;height:70px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--surface-2)}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-weight:700;font-size:13px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{color:var(--primary);font-weight:900;font-size:14px;margin-bottom:6px}
+.cart-item-qty{display:flex;align-items:center;gap:6px}
+.cart-item-qty button{width:24px;height:24px;background:var(--surface-2);border-radius:6px;font-weight:700;font-size:14px;transition:all 0.2s}
+.cart-item-qty button:hover{background:var(--surface-3)}
+.cart-item-qty span{min-width:20px;text-align:center;font-weight:700;font-size:13px}
+.cart-item-remove{color:var(--error);font-size:11px;margin-top:4px;cursor:pointer}
+.cart-item-remove:hover{text-decoration:underline}
+.cart-total{font-size:24px;font-weight:900;color:var(--success);text-align:right;margin:16px 0}
 
-/* Toast Notifications */
-#toast-container{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
-.toast{padding:14px 20px;background:var(--surface);border:1px solid rgba(255,255,255,0.1);border-radius:12px;backdrop-filter:blur(20px);animation:slideIn 0.3s;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3)}
-.toast.success{border-color:var(--success)}
-.toast.error{border-color:var(--error)}
-.toast.warning{border-color:var(--warning)}
+/* Checkout channels */
+.channel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.channel-opt{padding:14px 8px;background:var(--surface-2);border:2px solid var(--border);border-radius:10px;text-align:center;cursor:pointer;transition:all 0.2s}
+.channel-opt:hover{border-color:var(--primary);background:var(--surface)}
+.channel-opt.selected{border-color:var(--primary);background:rgba(99,102,241,0.08)}
+.channel-icon{font-size:24px;margin-bottom:4px}
+.channel-name{font-size:11px;font-weight:600}
 
-/* Info Boxes */
-.info-box{padding:16px;border-radius:12px;margin-bottom:12px;border-left:4px solid var(--primary);background:var(--surface);box-shadow:var(--shadow-card)}
-.info-box.success{background:rgba(16,185,129,0.1);border-color:var(--success)}
-.info-box.warning{background:rgba(245,158,11,0.1);border-color:var(--warning)}
-.info-box-title{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+/* Order preview */
+.order-preview{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;max-height:250px;overflow-y:auto;color:var(--text)}
 
-/* Product Detail Modal */
-.product-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.product-modal.active{display:flex;animation:fadeIn 0.3s}
-.modal-content{background:var(--bg);border:1px solid rgba(255,255,255,0.1);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-3d);animation:scaleIn 0.3s}
-.modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;background:var(--surface);border:none;border-radius:50%;cursor:pointer;font-size:20px;color:var(--text);transition:all 0.3s}
-.modal-close:hover{background:var(--surface-hover);transform:rotate(90deg)}
-.modal-image{width:100%;height:400px;object-fit:cover;border-radius:20px 20px 0 0}
-.modal-body{padding:24px}
-.modal-title{font-size:28px;font-weight:900;margin-bottom:12px}
-.modal-price{font-size:36px;font-weight:900;color:var(--accent);margin-bottom:16px;text-shadow:0 0 30px rgba(6,182,212,0.5)}
-.modal-description{color:var(--text-muted);margin-bottom:20px;line-height:1.8}
-.modal-stock{font-size:14px;color:var(--text-muted);margin-bottom:20px}
-.modal-actions{display:flex;gap:12px}
-.modal-actions .btn{flex:1}
+/* Info boxes */
+.info-box{padding:14px;border-radius:12px;margin-bottom:12px;border-left:4px solid var(--primary);background:var(--surface);box-shadow:var(--shadow)}
+.info-box.success{background:rgba(16,185,129,0.08);border-color:var(--success)}
+.info-box.warning{background:rgba(245,158,11,0.08);border-color:var(--warning)}
+.info-box.error{background:rgba(239,68,68,0.08);border-color:var(--error)}
+.info-box-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.info-box-text{font-size:13px;color:var(--text-2);line-height:1.6}
+
+/* Toast */
+#toast-container{position:fixed;top:70px;right:14px;z-index:10001;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 28px)}
+.toast{padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;backdrop-filter:blur(20px);animation:slideIn 0.3s;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);font-size:13px;max-width:320px}
+@keyframes slideIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+.toast.success{border-left:4px solid var(--success)}
+.toast.error{border-left:4px solid var(--error)}
+.toast.warning{border-left:4px solid var(--warning)}
+.toast.info{border-left:4px solid var(--info)}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal.active{display:flex;animation:fadeIn 0.25s}
+.modal-content{background:var(--surface);border-radius:var(--radius-lg);max-width:500px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:scaleIn 0.25s}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-head{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:16px;font-weight:800}
+.modal-close{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-radius:8px;font-size:16px;transition:all 0.2s}
+.modal-close:hover{background:var(--surface-3);transform:rotate(90deg)}
+.modal-body{padding:16px}
+.modal-foot{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+
+/* Empty state */
+.empty-state{text-align:center;padding:50px 20px;color:var(--text-3)}
+.empty-icon{font-size:56px;margin-bottom:12px;opacity:0.5}
+.empty-text{font-size:14px;margin-bottom:16px}
+
+/* User profile */
+.profile-head{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;box-shadow:var(--shadow)}
+.profile-img{width:70px;height:70px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px;overflow:hidden;flex-shrink:0}
+.profile-img img{width:100%;height:100%;object-fit:cover}
+.profile-info{flex:1;min-width:0}
+.profile-name{font-size:18px;font-weight:800;margin-bottom:2px}
+.profile-email{font-size:12px;color:var(--text-3);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-role{display:inline-block;padding:3px 10px;background:var(--gradient);color:#fff;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:all 0.2s}
+.tab:hover{background:var(--surface-3);color:var(--text)}
+.tab.active{background:var(--gradient);border-color:transparent;color:#fff}
+
+/* Seller product form */
+.img-upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.img-upload-box{aspect-ratio:1;background:var(--surface-2);border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;color:var(--text-3);transition:all 0.2s;position:relative;overflow:hidden}
+.img-upload-box:hover{border-color:var(--primary);color:var(--primary)}
+.img-upload-box.has-img{border-style:solid;border-color:var(--primary)}
+.img-upload-box img{width:100%;height:100%;object-fit:cover}
+.img-upload-box .remove{position:absolute;top:4px;right:4px;width:22px;height:22px;background:var(--error);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 
 /* Footer */
-footer{text-align:center;padding:24px;color:var(--text-muted);font-size:12px;border-top:1px solid rgba(255,255,255,0.1);margin-top:40px}
+footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-top:1px solid var(--border);margin-top:30px}
 
-/* Responsive */
-@media(max-width:768px){
-  .product-grid{grid-template-columns:1fr}
-  .search-bar{display:none}
-  #sidebar{width:100%}
-  .modal-image{height:250px}
-  .modal-title{font-size:22px}
-  .modal-price{font-size:28px}
-}
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
 
-/* Empty State */
-.empty-state{text-align:center;padding:60px 20px;color:var(--text-muted)}
-.empty-state-icon{font-size:60px;margin-bottom:16px;opacity:0.5}
-.empty-state-text{font-size:16px}
+/* Utilities */
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.text-center{text-align:center}.text-sm{font-size:12px}.text-xs{font-size:11px}.font-bold{font-weight:700}.text-muted{color:var(--text-3)}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<!-- Splash Screen -->
+<!-- Splash -->
 <div id="splash">
-  <div class="splash-logo">🛍️</div>
+  <div class="splash-logo">🛒</div>
   <div class="splash-title">ShopBridge</div>
-  <div class="splash-subtitle">Commerce OS para sa Pilipinas</div>
+  <div class="splash-sub" data-i18n="splash_sub">Commerce OS para sa Pilipinas</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
 </div>
 
-<!-- Demo Banner -->
-<div class="demo-banner">⚠️ DEMO PRODUCTS — Mga produktong halimbawa lamang para sa demonstration</div>
+<!-- Demo banner -->
+<div class="demo-banner">⚠️ <span data-i18n="demo_banner">DEMO PRODUCTS — Mga produktong halimbawa lamang para sa demonstration</span></div>
 
 <!-- Header -->
 <header>
+  <button id="backBtn" aria-label="Back">←</button>
   <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-  <div class="logo">Shop<span>Bridge</span></div>
-  <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Maghanap ng produkto...">
+  <div class="logo"><span class="logo-cart">🛒</span>ShopBridge</div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" data-i18n-ph="search_ph" placeholder="Maghanap ng produkto...">
   </div>
   <div class="header-actions">
     <select class="lang-select" id="langSelect">
@@ -218,104 +347,212 @@ footer{text-align:center;padding:24px;color:var(--text-muted);font-size:12px;bor
       <option value="en">🇬🇧 English</option>
       <option value="ceb">🇵🇭 Cebuano</option>
     </select>
-    <button class="cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Theme">🌙</button>
+    <button class="icon-btn" id="cartBtn" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <button class="icon-btn" id="userBtn" aria-label="User">👤</button>
   </div>
 </header>
 
 <!-- Sidebar -->
 <div id="sidebar">
-  <div class="sidebar-header">
-    <div class="sidebar-logo">ShopBridge</div>
+  <div class="sidebar-head">
+    <div class="logo"><span class="logo-cart">🛒</span>ShopBridge</div>
+    <button id="sidebarClose">✕</button>
+  </div>
+  <div class="sidebar-user" id="sidebarUser">
+    <div class="sidebar-user-img" id="sidebarUserImg">?</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name" id="sidebarUserName" data-i18n="guest">Bisita (Guest)</div>
+      <div class="sidebar-user-role" id="sidebarUserRole" data-i18n="guest_role">Hindi naka-login</div>
+    </div>
   </div>
   <nav class="sidebar-nav">
+    <div class="nav-section" data-i18n="nav_shop">TINDA</div>
     <div class="nav-item active" data-page="store"><span class="icon">🏪</span><span data-i18n="nav_store">Tindahan</span></div>
-    <div class="nav-item" data-page="catalog"><span class="icon">📦</span><span data-i18n="nav_catalog">Katalogo</span></div>
+    <div class="nav-item" data-page="categories"><span class="icon">📂</span><span data-i18n="nav_categories">Kategorya</span></div>
+    <div class="nav-item" data-page="deals"><span class="icon">🔥</span><span data-i18n="nav_deals">Mga Deal</span></div>
+    <div class="nav-section" data-i18n="nav_account">AKAUNT</div>
     <div class="nav-item" data-page="cart"><span class="icon">🛒</span><span data-i18n="nav_cart">Bakya</span></div>
+    <div class="nav-item" data-page="orders"><span class="icon">📦</span><span data-i18n="nav_orders">Mga Order</span></div>
+    <div class="nav-item" data-page="favorites"><span class="icon">❤️</span><span data-i18n="nav_favorites">Paborito</span></div>
     <div class="nav-item" data-page="address"><span class="icon">📍</span><span data-i18n="nav_address">Address</span></div>
+    <div class="nav-section" data-i18n="nav_seller">SELLER</div>
+    <div class="nav-item" data-page="my-products"><span class="icon">📋</span><span data-i18n="nav_my_products">Aking Produkto</span></div>
+    <div class="nav-item" data-page="add-product"><span class="icon">➕</span><span data-i18n="nav_add_product">Magdagdag</span></div>
+    <div class="nav-section" data-i18n="nav_more">IBA PA</div>
     <div class="nav-item" data-page="compliance"><span class="icon">⚖️</span><span data-i18n="nav_compliance">Compliance</span></div>
     <div class="nav-item" data-page="about"><span class="icon">📖</span><span data-i18n="nav_about">Tungkol</span></div>
   </nav>
-  <div class="sidebar-footer">ShopBridge 2026 ©</div>
+  <div class="sidebar-foot">ShopBridge 2026 ©</div>
 </div>
 
-<!-- Overlay -->
 <div id="overlay"></div>
-
-<!-- Toast Container -->
 <div id="toast-container"></div>
 
-<!-- Product Detail Modal -->
-<div class="product-modal" id="productModal">
+<!-- Auth Modal -->
+<div class="modal" id="authModal">
   <div class="modal-content">
-    <button class="modal-close" id="modalClose">✕</button>
-    <img class="modal-image" id="modalImage" src="" alt="">
+    <div class="modal-head">
+      <div class="modal-title" id="authModalTitle" data-i18n="auth_login">Mag-login</div>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
     <div class="modal-body">
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <div class="modal-price" id="modalPrice"></div>
-      <p class="modal-description" id="modalDescription"></p>
-      <p class="modal-stock" id="modalStock"></p>
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="modalAddToCart">Add to Cart</button>
-        <button class="btn btn-secondary" id="modalCloseBtn">Close</button>
+      <div class="tabs" id="authTabs">
+        <div class="tab active" data-auth-tab="login" data-i18n="auth_tab_login">Login</div>
+        <div class="tab" data-auth-tab="register" data-i18n="auth_tab_register">Mag-register</div>
       </div>
+      <div id="authLogin">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_email">Email</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="juan@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_password">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
+        </div>
+      </div>
+      <div id="authRegister" class="hidden">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_name">Pangalan</label>
+          <input type="text" class="form-input" id="regName" placeholder="Juan dela Cruz">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_email">Email</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="juan@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_password">Password</label>
+          <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 characters">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_role">Gusto mo bang maging seller?</label>
+          <select class="form-select" id="regRole">
+            <option value="buyer" data-i18n="auth_role_buyer">Buyer lang</option>
+            <option value="seller" data-i18n="auth_role_seller">Gusto kong mag-sell</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-error" id="authError"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" data-close-modal data-i18n="cancel">Kanselahin</button>
+      <button class="btn btn-primary" id="authSubmit" data-i18n="auth_submit_login">Mag-login</button>
     </div>
   </div>
 </div>
 
-<!-- Main Content -->
+<!-- Product Detail Modal -->
+<div class="modal" id="productModal">
+  <div class="modal-content" style="max-width:900px">
+    <div class="modal-head">
+      <div class="modal-title" data-i18n="product_detail">Detalye ng Produkto</div>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div class="modal" id="productFormModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div class="modal-title" id="productFormTitle" data-i18n="add_product">Magdagdag ng Produkto</div>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" data-i18n="prod_images">Mga Larawan (URL)</label>
+        <div class="img-upload-grid" id="imgGrid"></div>
+        <input type="text" class="form-input" id="imgUrlInput" placeholder="https://...">
+        <button class="btn btn-secondary btn-sm mt-2" id="addImgBtn" data-i18n="add_image">Idagdag ang larawan</button>
+        <div class="form-hint" data-i18n="prod_images_hint">Magdagdag ng 1-6 na larawan. Unang larawan ang cover.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="prod_video">Video URL (opsyonal)</label>
+        <input type="text" class="form-input" id="prodVideo" placeholder="https://youtube.com/... o https://...mp4">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="prod_name">Pangalan ng Produkto *</label>
+        <input type="text" class="form-input" id="prodName" placeholder="Barong Tagalog Premium">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="prod_category">Kategorya *</label>
+        <select class="form-select" id="prodCategory">
+          <option value="fashion" data-i18n="cat_fashion">Fashion</option>
+          <option value="food" data-i18n="cat_food">Pagkain</option>
+          <option value="accessories" data-i18n="cat_accessories">Accessories</option>
+          <option value="home" data-i18n="cat_home">Home</option>
+          <option value="electronics" data-i18n="cat_electronics">Electronics</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <div class="form-group" style="flex:1">
+          <label class="form-label" data-i18n="prod_price">Presyo (₱) *</label>
+          <input type="number" class="form-input" id="prodPrice" placeholder="1500" min="0" step="0.01">
+        </div>
+        <div class="form-group" style="flex:1">
+          <label class="form-label" data-i18n="prod_stock">Stock *</label>
+          <input type="number" class="form-input" id="prodStock" placeholder="10" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="prod_desc">Deskripsyon *</label>
+        <textarea class="form-textarea" id="prodDesc" placeholder="Ilarawan ang iyong produkto..."></textarea>
+      </div>
+      <div class="form-error" id="prodFormError"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" data-close-modal data-i18n="cancel">Kanselahin</button>
+      <button class="btn btn-primary" id="saveProductBtn" data-i18n="save">I-save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
 <main>
-  <!-- Store Page -->
+  <!-- Store -->
   <section class="page active" id="page-store">
-    <div class="page-header">
+    <div class="page-head">
       <h1 class="page-title" data-i18n="store_title">Tindahan</h1>
-      <p class="page-subtitle" data-i18n="store_subtitle">Mag-browse ng mga produkto mula sa mga lokal na seller</p>
+      <p class="page-sub" data-i18n="store_sub">Mag-browse ng mga produkto mula sa mga lokal na seller</p>
     </div>
     <div class="categories" id="categories"></div>
     <div class="product-grid" id="productGrid"></div>
   </section>
 
-  <!-- Catalog Page -->
-  <section class="page" id="page-catalog">
-    <div class="page-header">
-      <h1 class="page-title" data-i18n="catalog_title">Katalogo</h1>
-      <p class="page-subtitle" data-i18n="catalog_subtitle">I-manage ang iyong produkto</p>
+  <!-- Categories -->
+  <section class="page" id="page-categories">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="categories_title">Lahat ng Kategorya</h1>
+      <p class="page-sub" data-i18n="categories_sub">Mag-explore ayon sa kategorya</p>
     </div>
-    <div class="card">
-      <div class="form-group">
-        <label class="form-label" data-i18n="catalog_json">Product JSON</label>
-        <textarea class="form-input" id="catalogJson" rows="8" placeholder='[{"id":1,"name":"Barong Tagalog","price":1500,"stock":10,"category":"fashion","emoji":"👔","image":"url","description":"..."}]'></textarea>
-      </div>
-      <div style="display:flex;gap:12px">
-        <button class="btn btn-primary" id="loadCatalog" data-i18n="catalog_load">I-load ang Katalogo</button>
-        <button class="btn btn-secondary" id="exportCatalog" data-i18n="catalog_export">I-export</button>
-      </div>
-    </div>
+    <div class="product-grid" id="catGrid"></div>
   </section>
 
-  <!-- Cart Page -->
+  <!-- Deals -->
+  <section class="page" id="page-deals">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="deals_title">🔥 Mga Deal</h1>
+      <p class="page-sub" data-i18n="deals_sub">Mga produktong may diskwento</p>
+    </div>
+    <div class="product-grid" id="dealsGrid"></div>
+  </section>
+
+  <!-- Cart -->
   <section class="page" id="page-cart">
-    <div class="page-header">
-      <h1 class="page-title" data-i18n="cart_title">Bakya (Cart)</h1>
-      <p class="page-subtitle" data-i18n="cart_subtitle">I-review ang iyong order</p>
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="cart_title">Bakya</h1>
+      <p class="page-sub" data-i18n="cart_sub">I-review ang iyong order</p>
     </div>
     <div id="cartItems"></div>
     <div class="cart-total" id="cartTotal">₱0.00</div>
-    <div class="card">
+    <div class="card" id="checkoutCard">
       <div class="form-group">
         <label class="form-label" data-i18n="cart_channel">Channel ng Checkout</label>
         <div class="channel-grid">
-          <div class="channel-option selected" data-channel="messenger">
-            <div class="channel-icon">💬</div>
-            <div class="channel-name">Messenger</div>
-          </div>
-          <div class="channel-option" data-channel="viber">
-            <div class="channel-icon">📱</div>
-            <div class="channel-name">Viber</div>
-          </div>
-          <div class="channel-option" data-channel="sms">
-            <div class="channel-icon">✉️</div>
-            <div class="channel-name">SMS</div>
-          </div>
+          <div class="channel-opt selected" data-channel="messenger"><div class="channel-icon">💬</div><div class="channel-name">Messenger</div></div>
+          <div class="channel-opt" data-channel="viber"><div class="channel-icon">📱</div><div class="channel-name">Viber</div></div>
+          <div class="channel-opt" data-channel="sms"><div class="channel-icon">✉️</div><div class="channel-name">SMS</div></div>
         </div>
       </div>
       <div class="form-group">
@@ -328,35 +565,53 @@ footer{text-align:center;padding:24px;color:var(--text-muted);font-size:12px;bor
       </div>
       <button class="btn btn-primary btn-block" id="generateOrder" data-i18n="cart_generate">Gumawa ng Order Message</button>
       <div class="order-preview" id="orderPreview" style="display:none"></div>
-      <button class="btn btn-success btn-block" id="copyOrder" style="display:none;margin-top:12px" data-i18n="cart_copy">I-copy at I-send</button>
+      <button class="btn btn-success btn-block mt-2" id="copyOrder" style="display:none" data-i18n="cart_copy">I-copy at I-send</button>
     </div>
   </section>
 
-  <!-- Address Page -->
+  <!-- Orders -->
+  <section class="page" id="page-orders">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="orders_title">Mga Order</h1>
+      <p class="page-sub" data-i18n="orders_sub">Iyong kasaysayan ng order</p>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- Favorites -->
+  <section class="page" id="page-favorites">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="favorites_title">❤️ Paborito</h1>
+      <p class="page-sub" data-i18n="favorites_sub">Mga produktong naka-save mo</p>
+    </div>
+    <div class="product-grid" id="favGrid"></div>
+  </section>
+
+  <!-- Address -->
   <section class="page" id="page-address">
-    <div class="page-header">
+    <div class="page-head">
       <h1 class="page-title" data-i18n="address_title">Address (Barangay Model)</h1>
-      <p class="page-subtitle" data-i18n="address_subtitle">I-save ang iyong delivery address</p>
+      <p class="page-sub" data-i18n="address_sub">I-save ang iyong delivery address</p>
     </div>
     <div class="card">
       <div class="form-group">
-        <label class="form-label" data-i18n="address_name">Buong Pangalan</label>
+        <label class="form-label" data-i18n="address_name">Buong Pangalan *</label>
         <input type="text" class="form-input" id="addrName" placeholder="Juan dela Cruz">
       </div>
       <div class="form-group">
-        <label class="form-label" data-i18n="address_phone">Mobile Number</label>
+        <label class="form-label" data-i18n="address_phone">Mobile Number *</label>
         <input type="text" class="form-input" id="addrPhone" placeholder="+63 9XX XXX XXXX">
       </div>
       <div class="form-group">
         <label class="form-label" data-i18n="address_region">Rehiyon</label>
-        <input type="text" class="form-input" id="addrRegion" placeholder="NCR, Region IV-A, etc.">
+        <input type="text" class="form-input" id="addrRegion" placeholder="NCR, Region IV-A">
       </div>
       <div class="form-group">
-        <label class="form-label" data-i18n="address_city">Lungsod / Bayan</label>
+        <label class="form-label" data-i18n="address_city">Lungsod / Bayan *</label>
         <input type="text" class="form-input" id="addrCity" placeholder="Quezon City">
       </div>
       <div class="form-group">
-        <label class="form-label" data-i18n="address_brgy">Barangay (Mahalaga!)</label>
+        <label class="form-label" data-i18n="address_brgy">Barangay (Mahalaga!) *</label>
         <input type="text" class="form-input" id="addrBrgy" placeholder="Barangay Holy Spirit">
       </div>
       <div class="form-group">
@@ -365,56 +620,111 @@ footer{text-align:center;padding:24px;color:var(--text-muted);font-size:12px;bor
       </div>
       <div class="form-group">
         <label class="form-label" data-i18n="address_landmark">Landmark</label>
-        <input type="text" class="form-input" id="addrLandmark" placeholder="Tapat ng Jollibee, Pula gate">
+        <input type="text" class="form-input" id="addrLandmark" placeholder="Tapat ng Jollibee">
       </div>
       <button class="btn btn-primary btn-block" id="saveAddress" data-i18n="address_save">I-save ang Address</button>
     </div>
   </section>
 
-  <!-- Compliance Page -->
+  <!-- My Products (seller) -->
+  <section class="page" id="page-my-products">
+    <div class="page-head flex justify-between items-center">
+      <div>
+        <h1 class="page-title" data-i18n="my_products_title">Aking Produkto</h1>
+        <p class="page-sub" data-i18n="my_products_sub">I-manage ang iyong mga listing</p>
+      </div>
+      <button class="btn btn-primary btn-sm" id="addProductBtn" data-i18n="add_product">➕ Magdagdag</button>
+    </div>
+    <div id="myProductsList"></div>
+  </section>
+
+  <!-- Add Product (shortcut) -->
+  <section class="page" id="page-add-product">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="add_product_title">Magdagdag ng Produkto</h1>
+      <p class="page-sub" data-i18n="add_product_sub">I-publish ang iyong produkto sa ShopBridge</p>
+    </div>
+    <div class="info-box warning">
+      <div class="info-box-title">⚠️ <span data-i18n="seller_required">Kailangan ng seller account</span></div>
+      <p class="info-box-text" data-i18n="seller_required_text">Mag-login bilang seller o mag-register para makapagdagdag ng produkto.</p>
+    </div>
+    <button class="btn btn-primary btn-block" id="openAddProduct" data-i18n="start_adding">Simulan ang pagdagdag</button>
+  </section>
+
+  <!-- Profile -->
+  <section class="page" id="page-profile">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="profile_title">Aking Profile</h1>
+      <p class="page-sub" data-i18n="profile_sub">I-manage ang iyong impormasyon</p>
+    </div>
+    <div class="profile-head">
+      <div class="profile-img" id="profileImg">?</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">-</div>
+        <div class="profile-email" id="profileEmail">-</div>
+        <div class="profile-role" id="profileRole">-</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label" data-i18n="profile_photo_url">Photo URL</label>
+        <input type="text" class="form-input" id="profilePhotoUrl" placeholder="https://...">
+        <div class="form-hint" data-i18n="profile_photo_hint">I-paste ang URL ng iyong larawan</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="profile_phone">Telepono</label>
+        <input type="text" class="form-input" id="profilePhone" placeholder="+63...">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="profile_bio">Bio / Deskripsyon</label>
+        <textarea class="form-textarea" id="profileBio" placeholder="Ilarawan ang iyong sarili o tindahan..."></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" id="saveProfile" data-i18n="save_profile">I-save ang Profile</button>
+    </div>
+    <button class="btn btn-danger btn-block mt-3" id="logoutBtn" data-i18n="logout">Mag-logout</button>
+  </section>
+
+  <!-- Compliance -->
   <section class="page" id="page-compliance">
-    <div class="page-header">
+    <div class="page-head">
       <h1 class="page-title" data-i18n="compliance_title">Compliance (NPC & BIR)</h1>
-      <p class="page-subtitle" data-i18n="compliance_subtitle">Data Privacy Act 2012 (RA 10173) at BIR receipt</p>
+      <p class="page-sub" data-i18n="compliance_sub">Data Privacy Act 2012 (RA 10173) at BIR receipt</p>
     </div>
     <div class="info-box success">
       <div class="info-box-title">✅ <span data-i18n="compliance_npc_title">NPC Compliance</span></div>
-      <p data-i18n="compliance_npc_text">Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel (Messenger/Viber/SMS). Ang consent ay ipinapahiwatig sa pag-generate ng order.</p>
+      <p class="info-box-text" data-i18n="compliance_npc_text">Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel.</p>
     </div>
     <div class="info-box success">
       <div class="info-box-title">🧾 <span data-i18n="compliance_bir_title">BIR Receipt</span></div>
-      <p data-i18n="compliance_bir_text">Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total, at Seller TIN placeholder. Handa na para sa BIR CAS registration.</p>
+      <p class="info-box-text" data-i18n="compliance_bir_text">Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total, at Seller TIN placeholder.</p>
     </div>
     <div class="info-box warning">
       <div class="info-box-title">🔒 <span data-i18n="compliance_privacy_title">Zero-Knowledge Architecture</span></div>
-      <p data-i18n="compliance_privacy_text">Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking, walang third-party access. Ikaw ang may-ari ng iyong data.</p>
+      <p class="info-box-text" data-i18n="compliance_privacy_text">Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking.</p>
     </div>
   </section>
 
-  <!-- About Page -->
+  <!-- About -->
   <section class="page" id="page-about">
-    <div class="page-header">
+    <div class="page-head">
       <h1 class="page-title" data-i18n="about_title">Tungkol sa ShopBridge</h1>
-      <p class="page-subtitle" data-i18n="about_subtitle">Ang thesis at vision ng platform</p>
+      <p class="page-sub" data-i18n="about_sub">Ang thesis at vision ng platform</p>
     </div>
-    <div class="card">
-      <div class="info-box success">
-        <div class="info-box-title">🇵🇭 <span data-i18n="about_native_title">Native Stack para sa Pilipinas</span></div>
-        <p data-i18n="about_native_text">Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.</p>
-      </div>
-      <div class="info-box">
-        <div class="info-box-title">🗣️ <span data-i18n="about_lang_title">Multi-Language Support</span></div>
-        <p data-i18n="about_lang_text">Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).</p>
-      </div>
-      <div class="info-box">
-        <div class="info-box-title">🛡️ <span data-i18n="about_gov_title">Governance & Privacy</span></div>
-        <p data-i18n="about_gov_text">Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture. Ang data ng customer ay hindi lumalabas sa device hanggang i-send sa seller.</p>
-      </div>
+    <div class="info-box success">
+      <div class="info-box-title">🇵🇭 <span data-i18n="about_native_title">Native Stack para sa Pilipinas</span></div>
+      <p class="info-box-text" data-i18n="about_native_text">Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">🗣️ <span data-i18n="about_lang_title">Multi-Language Support</span></div>
+      <p class="info-box-text" data-i18n="about_lang_text">Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">🛡️ <span data-i18n="about_gov_title">Governance & Privacy</span></div>
+      <p class="info-box-text" data-i18n="about_gov_text">Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture.</p>
     </div>
   </section>
 </main>
 
-<!-- Footer -->
 <footer>ShopBridge 2026 ©</footer>
 
 <script src="app.js"></script>
