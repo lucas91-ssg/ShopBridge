@@ -10,7 +10,8 @@ const i18n = {
     address_title: "Address (Barangay Model)", address_subtitle: "I-save ang iyong delivery address", address_name: "Buong Pangalan", address_phone: "Mobile Number", address_region: "Rehiyon", address_city: "Lungsod / Bayan", address_brgy: "Barangay (Mahalaga!)", address_purok: "Purok / Kalye / Subdivision", address_landmark: "Landmark", address_save: "I-save ang Address", address_saved: "Na-save na ang address!", address_required: "Pakipuno ang lahat ng required fields",
     compliance_title: "Compliance (NPC & BIR)", compliance_subtitle: "Data Privacy Act 2012 (RA 10173) at BIR receipt", compliance_npc_title: "NPC Compliance", compliance_npc_text: "Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel (Messenger/Viber/SMS). Ang consent ay ipinapahiwatig sa pag-generate ng order.", compliance_bir_title: "BIR Receipt", compliance_bir_text: "Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total, at Seller TIN placeholder. Handa na para sa BIR CAS registration.", compliance_privacy_title: "Zero-Knowledge Architecture", compliance_privacy_text: "Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking, walang third-party access. Ikaw ang may-ari ng iyong data.",
     about_title: "Tungkol sa ShopBridge", about_subtitle: "Ang thesis at vision ng platform", about_native_title: "Native Stack para sa Pilipinas", about_native_text: "Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.", about_lang_title: "Multi-Language Support", about_lang_text: "Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).", about_gov_title: "Governance & Privacy", about_gov_text: "Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture. Ang data ng customer ay hindi lumalabas sa device hanggang i-send sa seller.",
-    added_to_cart: "Idinagdag sa bakya!", order_generated: "Nagawa na ang order message!", order_copied: "Na-copy na! I-paste sa Messenger/Viber/SMS", catalog_loaded: "Na-load na ang katalogo!", invalid_json: "Invalid JSON format", search_placeholder: "Maghanap ng produkto...", all_categories: "Lahat", category_fashion: "Fashion", category_food: "Pagkain", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics"
+    added_to_cart: "Idinagdag sa bakya!", order_generated: "Nagawa na ang order message!", order_copied: "Na-copy na! I-paste sa Messenger/Viber/SMS", catalog_loaded: "Na-load na ang katalogo!", invalid_json: "Invalid JSON format", search_placeholder: "Maghanap ng produkto...", all_categories: "Lahat", category_fashion: "Fashion", category_food: "Pagkain", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics",
+    modal_add: "Idagdag sa Cart", modal_close: "Isara", demo_notice: "⚠️ DEMO PRODUCT — Halimbawa lamang"
   },
   en: {
     nav_store: "Store", nav_catalog: "Catalog", nav_cart: "Cart", nav_address: "Address", nav_compliance: "Compliance", nav_about: "About",
@@ -20,7 +21,8 @@ const i18n = {
     address_title: "Address (Barangay Model)", address_subtitle: "Save your delivery address", address_name: "Full Name", address_phone: "Mobile Number", address_region: "Region", address_city: "City / Municipality", address_brgy: "Barangay (Required!)", address_purok: "Purok / Street / Subdivision", address_landmark: "Landmark", address_save: "Save Address", address_saved: "Address saved!", address_required: "Please fill all required fields",
     compliance_title: "Compliance (NPC & BIR)", compliance_subtitle: "Data Privacy Act 2012 (RA 10173) & BIR receipt", compliance_npc_title: "NPC Compliance", compliance_npc_text: "No central database. Customer data is processed locally and sent only to the seller via secure channel (Messenger/Viber/SMS). Consent is implied by order generation.", compliance_bir_title: "BIR Receipt", compliance_bir_text: "Every order generates a text-based receipt with Serial Number, Date, Items, Total, and Seller TIN placeholder. Ready for BIR CAS registration.", compliance_privacy_title: "Zero-Knowledge Architecture", compliance_privacy_text: "All data stays on your device. No server, no tracking, no third-party access. You own your data.",
     about_title: "About ShopBridge", about_subtitle: "The thesis and vision of the platform", about_native_title: "Native Stack for the Philippines", about_native_text: "Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.", about_lang_title: "Multi-Language Support", about_lang_text: "Buyer UI in Filipino/Taglish. Seller/Contract in English. Regional support for Cebuano (Bisaya).", about_gov_title: "Governance & Privacy", about_gov_text: "Compliant with Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture. Customer data never leaves the device until sent to the seller.",
-    added_to_cart: "Added to cart!", order_generated: "Order message generated!", order_copied: "Copied! Paste to Messenger/Viber/SMS", catalog_loaded: "Catalog loaded!", invalid_json: "Invalid JSON format", search_placeholder: "Search products...", all_categories: "All", category_fashion: "Fashion", category_food: "Food", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics"
+    added_to_cart: "Added to cart!", order_generated: "Order message generated!", order_copied: "Copied! Paste to Messenger/Viber/SMS", catalog_loaded: "Catalog loaded!", invalid_json: "Invalid JSON format", search_placeholder: "Search products...", all_categories: "All", category_fashion: "Fashion", category_food: "Food", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics",
+    modal_add: "Add to Cart", modal_close: "Close", demo_notice: "⚠️ DEMO PRODUCT — Example only"
   },
   ceb: {
     nav_store: "Tindahan", nav_catalog: "Katalogo", nav_cart: "Bakya", nav_address: "Address", nav_compliance: "Compliance", nav_about: "Bahin",
@@ -30,7 +32,8 @@ const i18n = {
     address_title: "Address (Barangay Model)", address_subtitle: "I-save ang imong delivery address", address_name: "Tibuok Ngalan", address_phone: "Mobile Number", address_region: "Rehiyon", address_city: "Lungsod / Munisipyo", address_brgy: "Barangay (Importante!)", address_purok: "Purok / Kalsada", address_landmark: "Landmark", address_save: "I-save ang Address", address_saved: "Na-save na ang address!", address_required: "Palihug pun-a ang tanan nga required fields",
     compliance_title: "Compliance (NPC & BIR)", compliance_subtitle: "Data Privacy Act 2012 (RA 10173) ug BIR receipt", compliance_npc_title: "NPC Compliance", compliance_npc_text: "Walay central database. Ang data sa customer locally processed ug ipadala lang sa seller via secure channel.", compliance_bir_title: "BIR Receipt", compliance_bir_text: "Kada order may text-based receipt nga may Serial Number, Date, Items, Total, ug Seller TIN placeholder.", compliance_privacy_title: "Zero-Knowledge Architecture", compliance_privacy_text: "Tanan nga data anaa ra sa imong device. Walay server, walay tracking, walay third-party access.",
     about_title: "Bahin sa ShopBridge", about_subtitle: "Ang thesis ug vision sa platform", about_native_title: "Native Stack para sa Pilipinas", about_native_text: "Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.", about_lang_title: "Multi-Language Support", about_lang_text: "Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).", about_gov_title: "Governance & Privacy", about_gov_text: "Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture. Ang data sa customer dili mogawas sa device hangtud i-send sa seller.",
-    added_to_cart: "Gidugang sa bakya!", order_generated: "Nahimo na ang order message!", order_copied: "Na-copy na! I-paste sa Messenger/Viber/SMS", catalog_loaded: "Na-load na ang katalogo!", invalid_json: "Invalid JSON format", search_placeholder: "Pangitaa ang produkto...", all_categories: "Tanan", category_fashion: "Fashion", category_food: "Pagkaon", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics"
+    added_to_cart: "Gidugang sa bakya!", order_generated: "Nahimo na ang order message!", order_copied: "Na-copy na! I-paste sa Messenger/Viber/SMS", catalog_loaded: "Na-load na ang katalogo!", invalid_json: "Invalid JSON format", search_placeholder: "Pangitaa ang produkto...", all_categories: "Tanan", category_fashion: "Fashion", category_food: "Pagkaon", category_accessories: "Accessories", category_home: "Home", category_electronics: "Electronics",
+    modal_add: "Idugang sa Cart", modal_close: "Isira", demo_notice: "⚠️ DEMO PRODUCT — Pananglitan lamang"
   }
 };
 
@@ -38,17 +41,18 @@ const i18n = {
 let currentLang = localStorage.getItem('sb_lang') || 'fil';
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
 let catalog = JSON.parse(localStorage.getItem('sb_catalog') || JSON.stringify([
-  {id:1,name:"Barong Tagalog",price:1500,stock:10,category:"fashion",emoji:"👔"},
-  {id:2,name:"Dried Mangoes (Cebu)",price:250,stock:50,category:"food",emoji:"🥭"},
-  {id:3,name:"Pearl Earrings",price:450,stock:20,category:"accessories",emoji:"💎"},
-  {id:4,name:"Banana Chips",price:120,stock:100,category:"food",emoji:"🍌"},
-  {id:5,name:"Abaca Bag",price:800,stock:15,category:"fashion",emoji:"👜"},
-  {id:6,name:"Capiz Shell Lamp",price:1200,stock:8,category:"home",emoji:"💡"}
+  {id:1,name:"Barong Tagalog",price:1500,stock:10,category:"fashion",emoji:"👔",image:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800",description:"Traditional Filipino formal shirt made from piña fiber. Perfect for weddings and formal events. Hand-woven by local artisans."},
+  {id:2,name:"Dried Mangoes (Cebu)",price:250,stock:50,category:"food",emoji:"🥭",image:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=800",description:"Premium dried mangoes from Cebu. Sweet, chewy, and naturally preserved. A favorite Filipino snack worldwide."},
+  {id:3,name:"Pearl Earrings",price:450,stock:20,category:"accessories",emoji:"💎",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800",description:"South Sea pearl earrings from Palawan. Elegant and timeless. Perfect gift for special occasions."},
+  {id:4,name:"Banana Chips",price:120,stock:100,category:"food",emoji:"🍌",image:"https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=800",description:"Crispy banana chips made from Saba bananas. Lightly sweetened and perfectly fried. A healthy snack option."},
+  {id:5,name:"Abaca Bag",price:800,stock:15,category:"fashion",emoji:"👜",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800",description:"Handwoven bag made from abaca fiber. Eco-friendly and durable. Supports local weavers in the Philippines."},
+  {id:6,name:"Capiz Shell Lamp",price:1200,stock:8,category:"home",emoji:"💡",image:"https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",description:"Decorative lamp made from capiz shells. Creates a warm, ambient glow. Handcrafted by Filipino artisans."}
 ]));
 let address = JSON.parse(localStorage.getItem('sb_address') || '{}');
 let selectedChannel = 'messenger';
 let currentCategory = 'all';
 let searchTerm = '';
+let selectedProduct = null;
 
 // Utility functions
 const t = key => i18n[currentLang][key] || key;
@@ -108,13 +112,13 @@ function renderProducts() {
     grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-text">Walang nakitang produkto</div></div>';
   } else {
     grid.innerHTML = filtered.map(p => `
-      <div class="product-card">
-        <div class="product-image">${p.emoji || '📦'}</div>
+      <div class="product-card" onclick="openProductModal(${p.id})">
+        <img class="product-image" src="${p.image}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%236366f1%22/><text x=%2250%22 y=%2260%22 font-size=%2240%22 text-anchor=%22middle%22>${p.emoji || '📦'}</text></svg>'">
         <div class="product-info">
           <div class="product-name">${p.name}</div>
           <div class="product-price">${formatPHP(p.price)}</div>
           <div class="product-stock">Stock: ${p.stock}</div>
-          <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
         </div>
       </div>
     `).join('');
@@ -128,6 +132,37 @@ function renderProducts() {
     });
   });
 }
+
+// Product Modal
+window.openProductModal = id => {
+  selectedProduct = catalog.find(p => p.id === id);
+  if (!selectedProduct) return;
+  
+  document.getElementById('modalImage').src = selectedProduct.image;
+  document.getElementById('modalTitle').textContent = selectedProduct.name;
+  document.getElementById('modalPrice').textContent = formatPHP(selectedProduct.price);
+  document.getElementById('modalDescription').textContent = selectedProduct.description || 'No description available.';
+  document.getElementById('modalStock').textContent = `Stock: ${selectedProduct.stock} units`;
+  document.getElementById('modalAddToCart').textContent = t('modal_add');
+  document.getElementById('modalCloseBtn').textContent = t('modal_close');
+  
+  document.getElementById('productModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeProductModal);
+document.getElementById('modalCloseBtn').addEventListener('click', closeProductModal);
+document.getElementById('modalAddToCart').addEventListener('click', () => {
+  if (selectedProduct) {
+    addToCart(selectedProduct.id);
+    closeProductModal();
+  }
+});
 
 // Cart functions
 window.addToCart = id => {
@@ -162,7 +197,7 @@ function renderCart() {
     total += sub;
     return `
       <div class="cart-item">
-        <div class="cart-item-image">${item.emoji || '📦'}</div>
+        <div class="cart-item-image"><img src="${item.image}" alt="${item.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%236366f1%22/><text x=%2250%22 y=%2260%22 font-size=%2240%22 text-anchor=%22middle%22>${item.emoji || '📦'}</text></svg>'"></div>
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-price">${formatPHP(sub)}</div>
