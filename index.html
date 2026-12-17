@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ShopBridge — Commerce OS para sa Pilipinas</title>
 <meta name="description" content="Filipino-native marketplace. COD, GCash, Maya. Barangay addresses. NPC-compliant.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230038A8'/><text x='50' y='68' font-size='55' text-anchor='middle'>🛒</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e27'/><text x='50' y='68' font-size='55' text-anchor='middle'>🛒</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -16,7 +16,6 @@
   --border:#e2e8f0;--shadow:0 4px 12px rgba(0,0,0,0.08);--shadow-lg:0 12px 32px rgba(0,0,0,0.12);
   --gradient:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%);
   --radius:12px;--radius-lg:16px;
-  --ph-blue:#0038A8;--ph-red:#CE1126;--ph-yellow:#FCD116;
 }
 [data-theme="dark"]{
   --bg:#0a0e27;--surface:#131a3a;--surface-2:#1e2746;--surface-3:#2a3558;
@@ -30,117 +29,91 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 input,select,textarea{font-family:inherit;font-size:14px}
 a{color:var(--primary);text-decoration:none}
 
-/* ============ SPLASH SCREEN ============ */
+/* ============ SPLASH SCREEN (MINIMALISTA) ============ */
 #splash{
-  position:fixed;inset:0;z-index:10000;
-  background:linear-gradient(180deg,#0038A8 0%,#0038A8 50%,#CE1126 50%,#CE1126 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  overflow:hidden;
-  transition:opacity 0.6s ease,visibility 0.6s ease;
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 0.5s ease, visibility 0.5s ease;
 }
-#splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-
-/* Philippine sun */
-.ph-sun{
-  position:absolute;top:15%;left:50%;transform:translateX(-50%);
-  width:120px;height:120px;
-  background:radial-gradient(circle,#FCD116 0%,#FCD116 40%,transparent 70%);
-  border-radius:50%;
-  animation:sunPulse 3s ease-in-out infinite;
-  box-shadow:0 0 60px rgba(252,209,22,0.6);
-}
-@keyframes sunPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:0.9}50%{transform:translateX(-50%) scale(1.1);opacity:1}}
-
-/* Sun rays */
-.ph-sun::before{
-  content:'';position:absolute;inset:-30px;
-  background:conic-gradient(from 0deg,transparent 0deg,rgba(252,209,22,0.3) 10deg,transparent 20deg,transparent 45deg,rgba(252,209,22,0.3) 55deg,transparent 65deg,transparent 90deg,rgba(252,209,22,0.3) 100deg,transparent 110deg,transparent 135deg,rgba(252,209,22,0.3) 145deg,transparent 155deg,transparent 180deg,rgba(252,209,22,0.3) 190deg,transparent 200deg,transparent 225deg,rgba(252,209,22,0.3) 235deg,transparent 245deg,transparent 270deg,rgba(252,209,22,0.3) 280deg,transparent 290deg,transparent 315deg,rgba(252,209,22,0.3) 325deg,transparent 335deg,transparent 360deg);
-  border-radius:50%;
-  animation:rotateRays 20s linear infinite;
-}
-@keyframes rotateRays{to{transform:rotate(360deg)}}
-
-/* Mountains silhouette */
-.ph-mountains{
-  position:absolute;bottom:0;left:0;right:0;height:40%;
-  background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.3) 100%);
-  clip-path:polygon(0% 100%,0% 60%,15% 40%,30% 55%,45% 30%,60% 50%,75% 35%,90% 45%,100% 40%,100% 100%);
+#splash.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
 }
 
-/* Rice terraces pattern */
-.ph-terraces{
-  position:absolute;bottom:0;left:0;right:0;height:25%;
-  background:repeating-linear-gradient(180deg,rgba(0,0,0,0.2) 0px,rgba(0,0,0,0.2) 2px,transparent 2px,transparent 8px);
-  opacity:0.5;
+.splash-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:fadeInUp 0.6s ease;
 }
 
-/* Waving flag */
-.ph-flag{
-  position:absolute;top:0;left:0;right:0;height:8px;
-  background:linear-gradient(90deg,var(--ph-blue) 0%,var(--ph-blue) 50%,var(--ph-red) 50%,var(--ph-red) 100%);
-  animation:flagWave 2s ease-in-out infinite;
-  transform-origin:left center;
-}
-@keyframes flagWave{0%,100%{transform:skewY(0deg)}50%{transform:skewY(2deg)}}
-
-/* Stars on flag */
-.ph-flag::before{
-  content:'★ ★ ★';position:absolute;top:-2px;left:50%;transform:translateX(-50%);
-  color:var(--ph-yellow);font-size:6px;letter-spacing:20px;
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-/* Splash content */
-.splash-content{
-  position:relative;z-index:10;
-  display:flex;flex-direction:column;align-items:center;
-  animation:float3D 3s ease-in-out infinite;
+.splash-logo{
+  font-size:80px;
+  margin-bottom:16px;
+  animation:bounce 2s ease-in-out infinite;
+  filter:drop-shadow(0 8px 16px rgba(99,102,241,0.3));
 }
-@keyframes float3D{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-15px) rotateX(5deg)}}
 
-.splash-logo-3d{
-  font-size:100px;
-  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(252,209,22,0.8));
-  animation:logoSpin 4s ease-in-out infinite;
-  transform-style:preserve-3d;
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
 }
-@keyframes logoSpin{0%,100%{transform:rotateY(0deg) scale(1)}50%{transform:rotateY(10deg) scale(1.05)}}
 
 .splash-title{
-  font-size:42px;font-weight:900;
-  background:linear-gradient(135deg,#fff 0%,#FCD116 50%,#fff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  margin-top:20px;margin-bottom:8px;
-  text-shadow:0 4px 20px rgba(0,0,0,0.3);
-  letter-spacing:-1px;
+  font-size:36px;
+  font-weight:900;
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:8px;
+  letter-spacing:-0.5px;
 }
-.splash-sub{
-  font-size:14px;color:rgba(255,255,255,0.9);
-  margin-bottom:32px;font-weight:500;
+
+.splash-subtitle{
+  font-size:14px;
+  color:var(--text-2);
+  margin-bottom:32px;
+  font-weight:500;
 }
+
 .splash-loader{
-  width:200px;height:4px;
-  background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;
+  width:160px;
+  height:3px;
+  background:var(--surface-3);
+  border-radius:2px;
+  overflow:hidden;
   position:relative;
 }
-.splash-loader-bar{
-  height:100%;
-  background:linear-gradient(90deg,var(--ph-blue),var(--ph-yellow),var(--ph-red));
-  animation:loaderMove 1.5s ease-in-out infinite;
-  background-size:200% 100%;
-}
-@keyframes loaderMove{0%{background-position:0% 50%;width:0%}50%{width:100%}100%{background-position:100% 50%;width:0%}}
 
-/* Floating particles */
-.splash-particles{
-  position:absolute;inset:0;pointer-events:none;
+.splash-loader-bar{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:40%;
+  background:var(--gradient);
+  border-radius:2px;
+  animation:loading 1.5s ease-in-out infinite;
 }
-.particle{
-  position:absolute;width:4px;height:4px;
-  background:var(--ph-yellow);border-radius:50%;
-  animation:particleFloat 4s ease-in-out infinite;
-  opacity:0.6;
+
+@keyframes loading{
+  0%{left:-40%}
+  100%{left:100%}
 }
-@keyframes particleFloat{0%,100%{transform:translateY(0) scale(1);opacity:0.6}50%{transform:translateY(-100px) scale(1.5);opacity:1}}
 
 /* ============ MAIN APP ============ */
 .demo-banner{background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;text-align:center;padding:10px 16px;font-size:12px;font-weight:700;position:sticky;top:0;z-index:100;letter-spacing:0.3px}
@@ -328,16 +301,13 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
 
 <!-- Splash Screen -->
 <div id="splash">
-  <div class="ph-flag"></div>
-  <div class="ph-sun"></div>
-  <div class="ph-mountains"></div>
-  <div class="ph-terraces"></div>
-  <div class="splash-particles" id="particles"></div>
-  <div class="splash-content">
-    <div class="splash-logo-3d">🛒</div>
+  <div class="splash-container">
+    <div class="splash-logo">🛒</div>
     <div class="splash-title">ShopBridge</div>
-    <div class="splash-sub" data-i18n="splash_sub">Commerce OS para sa Pilipinas</div>
-    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    <div class="splash-subtitle" data-i18n="splash_sub">Commerce OS para sa Pilipinas</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
   </div>
 </div>
 
