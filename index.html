@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ShopBridge — Commerce OS para sa Pilipinas</title>
 <meta name="description" content="Filipino-native marketplace. COD, GCash, Maya. Barangay addresses. NPC-compliant.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='55' text-anchor='middle'>🛒</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230038A8'/><text x='50' y='68' font-size='55' text-anchor='middle'>🛒</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -16,6 +16,7 @@
   --border:#e2e8f0;--shadow:0 4px 12px rgba(0,0,0,0.08);--shadow-lg:0 12px 32px rgba(0,0,0,0.12);
   --gradient:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%);
   --radius:12px;--radius-lg:16px;
+  --ph-blue:#0038A8;--ph-red:#CE1126;--ph-yellow:#FCD116;
 }
 [data-theme="dark"]{
   --bg:#0a0e27;--surface:#131a3a;--surface-2:#1e2746;--surface-3:#2a3558;
@@ -23,27 +24,127 @@
   --border:#2a3558;--shadow:0 4px 12px rgba(0,0,0,0.4);--shadow-lg:0 12px 32px rgba(0,0,0,0.6);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;transition:background 0.3s,color 0.3s}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;transition:background 0.3s,color 0.3s;min-height:100vh}
 img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:14px}
 a{color:var(--primary);text-decoration:none}
 
-/* Splash */
-#splash{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s,visibility 0.6s}
+/* ============ SPLASH SCREEN ============ */
+#splash{
+  position:fixed;inset:0;z-index:10000;
+  background:linear-gradient(180deg,#0038A8 0%,#0038A8 50%,#CE1126 50%,#CE1126 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:opacity 0.6s ease,visibility 0.6s ease;
+}
 #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-logo{font-size:90px;animation:float 2.5s ease-in-out infinite;margin-bottom:16px}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-.splash-title{font-size:36px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
-.splash-sub{font-size:14px;color:var(--text-2);margin-bottom:32px}
-.splash-loader{width:180px;height:4px;background:var(--surface-3);border-radius:2px;overflow:hidden}
-.splash-loader-bar{height:100%;background:var(--gradient);animation:shimmer 1.5s infinite;background-size:200% 100%}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
 
-/* Demo banner */
+/* Philippine sun */
+.ph-sun{
+  position:absolute;top:15%;left:50%;transform:translateX(-50%);
+  width:120px;height:120px;
+  background:radial-gradient(circle,#FCD116 0%,#FCD116 40%,transparent 70%);
+  border-radius:50%;
+  animation:sunPulse 3s ease-in-out infinite;
+  box-shadow:0 0 60px rgba(252,209,22,0.6);
+}
+@keyframes sunPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:0.9}50%{transform:translateX(-50%) scale(1.1);opacity:1}}
+
+/* Sun rays */
+.ph-sun::before{
+  content:'';position:absolute;inset:-30px;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(252,209,22,0.3) 10deg,transparent 20deg,transparent 45deg,rgba(252,209,22,0.3) 55deg,transparent 65deg,transparent 90deg,rgba(252,209,22,0.3) 100deg,transparent 110deg,transparent 135deg,rgba(252,209,22,0.3) 145deg,transparent 155deg,transparent 180deg,rgba(252,209,22,0.3) 190deg,transparent 200deg,transparent 225deg,rgba(252,209,22,0.3) 235deg,transparent 245deg,transparent 270deg,rgba(252,209,22,0.3) 280deg,transparent 290deg,transparent 315deg,rgba(252,209,22,0.3) 325deg,transparent 335deg,transparent 360deg);
+  border-radius:50%;
+  animation:rotateRays 20s linear infinite;
+}
+@keyframes rotateRays{to{transform:rotate(360deg)}}
+
+/* Mountains silhouette */
+.ph-mountains{
+  position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.3) 100%);
+  clip-path:polygon(0% 100%,0% 60%,15% 40%,30% 55%,45% 30%,60% 50%,75% 35%,90% 45%,100% 40%,100% 100%);
+}
+
+/* Rice terraces pattern */
+.ph-terraces{
+  position:absolute;bottom:0;left:0;right:0;height:25%;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,0.2) 0px,rgba(0,0,0,0.2) 2px,transparent 2px,transparent 8px);
+  opacity:0.5;
+}
+
+/* Waving flag */
+.ph-flag{
+  position:absolute;top:0;left:0;right:0;height:8px;
+  background:linear-gradient(90deg,var(--ph-blue) 0%,var(--ph-blue) 50%,var(--ph-red) 50%,var(--ph-red) 100%);
+  animation:flagWave 2s ease-in-out infinite;
+  transform-origin:left center;
+}
+@keyframes flagWave{0%,100%{transform:skewY(0deg)}50%{transform:skewY(2deg)}}
+
+/* Stars on flag */
+.ph-flag::before{
+  content:'★ ★ ★';position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+  color:var(--ph-yellow);font-size:6px;letter-spacing:20px;
+}
+
+/* Splash content */
+.splash-content{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  animation:float3D 3s ease-in-out infinite;
+}
+@keyframes float3D{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-15px) rotateX(5deg)}}
+
+.splash-logo-3d{
+  font-size:100px;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(252,209,22,0.8));
+  animation:logoSpin 4s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+@keyframes logoSpin{0%,100%{transform:rotateY(0deg) scale(1)}50%{transform:rotateY(10deg) scale(1.05)}}
+
+.splash-title{
+  font-size:42px;font-weight:900;
+  background:linear-gradient(135deg,#fff 0%,#FCD116 50%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-top:20px;margin-bottom:8px;
+  text-shadow:0 4px 20px rgba(0,0,0,0.3);
+  letter-spacing:-1px;
+}
+.splash-sub{
+  font-size:14px;color:rgba(255,255,255,0.9);
+  margin-bottom:32px;font-weight:500;
+}
+.splash-loader{
+  width:200px;height:4px;
+  background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;
+  position:relative;
+}
+.splash-loader-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--ph-blue),var(--ph-yellow),var(--ph-red));
+  animation:loaderMove 1.5s ease-in-out infinite;
+  background-size:200% 100%;
+}
+@keyframes loaderMove{0%{background-position:0% 50%;width:0%}50%{width:100%}100%{background-position:100% 50%;width:0%}}
+
+/* Floating particles */
+.splash-particles{
+  position:absolute;inset:0;pointer-events:none;
+}
+.particle{
+  position:absolute;width:4px;height:4px;
+  background:var(--ph-yellow);border-radius:50%;
+  animation:particleFloat 4s ease-in-out infinite;
+  opacity:0.6;
+}
+@keyframes particleFloat{0%,100%{transform:translateY(0) scale(1);opacity:0.6}50%{transform:translateY(-100px) scale(1.5);opacity:1}}
+
+/* ============ MAIN APP ============ */
 .demo-banner{background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;text-align:center;padding:10px 16px;font-size:12px;font-weight:700;position:sticky;top:0;z-index:100;letter-spacing:0.3px}
 
-/* Header */
 header{position:sticky;top:0;z-index:99;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);transition:background 0.3s}
 #backBtn{width:36px;height:36px;display:none;align-items:center;justify-content:center;background:var(--surface-2);border-radius:10px;font-size:18px;transition:all 0.2s}
 #backBtn:hover{background:var(--surface-3)}
@@ -66,7 +167,6 @@ header{position:sticky;top:0;z-index:99;background:var(--surface);border-bottom:
 .cart-count{position:absolute;top:-3px;right:-3px;background:var(--error);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .lang-select{padding:7px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
 
-/* Sidebar */
 #sidebar{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--surface);border-right:1px solid var(--border);z-index:98;transform:translateX(-100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);overflow-y:auto;box-shadow:var(--shadow-lg)}
 #sidebar.open{transform:translateX(0)}
 .sidebar-head{padding:18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
@@ -86,11 +186,9 @@ header{position:sticky;top:0;z-index:99;background:var(--surface);border-bottom:
 .nav-section{padding:14px 18px 6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1px}
 .sidebar-foot{padding:14px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text-3);text-align:center}
 
-/* Overlay */
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(3px);z-index:97;opacity:0;visibility:hidden;transition:all 0.3s}
 #overlay.show{opacity:1;visibility:visible}
 
-/* Main */
 main{max-width:1200px;margin:0 auto;padding:16px}
 .page{display:none;animation:fadeIn 0.35s}
 .page.active{display:block}
@@ -99,11 +197,9 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .page-title{font-size:24px;font-weight:900;margin-bottom:4px;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 .page-sub{color:var(--text-2);font-size:13px}
 
-/* Cards */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:14px;box-shadow:var(--shadow);transition:all 0.2s}
 .card:hover{box-shadow:var(--shadow-lg)}
 
-/* Product grid */
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 @media(min-width:640px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
 @media(min-width:1024px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}}
@@ -123,14 +219,12 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .add-btn:hover{transform:scale(1.02);box-shadow:0 4px 12px rgba(99,102,241,0.3)}
 .add-btn:active{transform:scale(0.98)}
 
-/* Categories */
 .categories{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:14px;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
 .cat-pill{padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;transition:all 0.2s;color:var(--text-2)}
 .cat-pill:hover{background:var(--surface-2);color:var(--text)}
 .cat-pill.active{background:var(--gradient);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.3)}
 
-/* Forms */
 .form-group{margin-bottom:14px}
 .form-label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-2)}
 .form-input,.form-select,.form-textarea{width:100%;padding:10px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;transition:all 0.2s}
@@ -140,7 +234,6 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .form-error{font-size:11px;color:var(--error);margin-top:4px;display:none}
 .form-error.show{display:block}
 
-/* Buttons */
 .btn{padding:10px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none}
 .btn-primary{background:var(--gradient);color:#fff}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(99,102,241,0.3)}
@@ -153,76 +246,6 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .btn-sm{padding:7px 12px;font-size:12px}
 .btn:disabled{opacity:0.5;cursor:not-allowed}
 
-/* Product detail */
-.product-detail{display:grid;gap:16px}
-@media(min-width:768px){.product-detail{grid-template-columns:1.2fr 1fr;gap:24px}}
-.pd-gallery{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
-.pd-main-img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--surface-2)}
-.pd-thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:var(--surface)}
-.pd-thumb{width:60px;height:60px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:all 0.2s}
-.pd-thumb.active{border-color:var(--primary)}
-.pd-thumb img{width:100%;height:100%;object-fit:cover}
-.pd-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius)}
-.pd-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow)}
-.pd-title{font-size:22px;font-weight:900;margin-bottom:8px;line-height:1.3}
-.pd-rating{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px}
-.pd-stars{color:var(--warning);font-size:16px;letter-spacing:1px}
-.pd-rating-count{color:var(--text-3);font-size:12px}
-.pd-price{font-size:32px;font-weight:900;color:var(--primary);margin-bottom:12px}
-.pd-price-old{font-size:16px;color:var(--text-3);text-decoration:line-through;margin-left:8px;font-weight:500}
-.pd-seller{display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface-2);border-radius:10px;margin-bottom:14px}
-.pd-seller-img{width:36px;height:36px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
-.pd-seller-name{font-weight:700;font-size:13px}
-.pd-seller-badge{font-size:10px;color:var(--success);font-weight:600}
-.pd-desc{color:var(--text-2);font-size:13px;line-height:1.7;margin-bottom:14px;white-space:pre-wrap}
-.pd-stock{font-size:12px;color:var(--text-3);margin-bottom:14px}
-.pd-stock.low{color:var(--warning);font-weight:600}
-.pd-actions{display:flex;gap:8px;margin-bottom:14px}
-.pd-actions .btn{flex:1}
-.pd-qty{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.pd-qty-label{font-size:12px;color:var(--text-2);font-weight:600}
-.pd-qty-ctrl{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:8px;padding:4px}
-.pd-qty-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:6px;font-weight:700;font-size:16px;transition:all 0.2s}
-.pd-qty-btn:hover{background:var(--surface-3)}
-.pd-qty-val{min-width:24px;text-align:center;font-weight:700;font-size:14px}
-
-/* Reviews */
-.reviews-section{margin-top:20px}
-.reviews-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.reviews-title{font-size:18px;font-weight:800}
-.reviews-summary{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:14px;background:var(--surface-2);border-radius:12px;margin-bottom:14px}
-@media(max-width:640px){.reviews-summary{grid-template-columns:1fr}}
-.reviews-avg{text-align:center}
-.reviews-avg-num{font-size:42px;font-weight:900;color:var(--primary);line-height:1}
-.reviews-avg-stars{color:var(--warning);font-size:14px;margin:4px 0}
-.reviews-avg-count{font-size:11px;color:var(--text-3)}
-.reviews-bars{display:flex;flex-direction:column;gap:4px}
-.review-bar-row{display:flex;align-items:center;gap:8px;font-size:11px}
-.review-bar-label{width:16px;color:var(--text-3)}
-.review-bar-track{flex:1;height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden}
-.review-bar-fill{height:100%;background:var(--warning);border-radius:3px}
-.review-bar-count{width:30px;text-align:right;color:var(--text-3)}
-.review-item{padding:12px;border-bottom:1px solid var(--border)}
-.review-item:last-child{border-bottom:none}
-.review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.review-user-img{width:32px;height:32px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;overflow:hidden}
-.review-user-img img{width:100%;height:100%;object-fit:cover}
-.review-user-name{font-weight:700;font-size:13px}
-.review-date{font-size:11px;color:var(--text-3);margin-left:auto}
-.review-stars{color:var(--warning);font-size:13px;margin-bottom:6px}
-.review-text{font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:8px}
-.review-actions{display:flex;gap:12px;font-size:11px;color:var(--text-3)}
-.review-action{display:flex;align-items:center;gap:4px;cursor:pointer;transition:color 0.2s}
-.review-action:hover{color:var(--primary)}
-.review-action.liked{color:var(--primary);font-weight:600}
-.review-form{padding:14px;background:var(--surface-2);border-radius:12px;margin-top:14px}
-.review-form-title{font-weight:700;font-size:14px;margin-bottom:10px}
-.review-stars-input{display:flex;gap:4px;margin-bottom:10px;font-size:24px;cursor:pointer}
-.review-stars-input span{color:var(--surface-3);transition:color 0.2s}
-.review-stars-input span.active{color:var(--warning)}
-.review-stars-input span:hover{color:var(--warning)}
-
-/* Cart */
 .cart-item{display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;box-shadow:var(--shadow)}
 .cart-item-img{width:70px;height:70px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--surface-2)}
 .cart-item-img img{width:100%;height:100%;object-fit:cover}
@@ -237,7 +260,6 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .cart-item-remove:hover{text-decoration:underline}
 .cart-total{font-size:24px;font-weight:900;color:var(--success);text-align:right;margin:16px 0}
 
-/* Checkout channels */
 .channel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .channel-opt{padding:14px 8px;background:var(--surface-2);border:2px solid var(--border);border-radius:10px;text-align:center;cursor:pointer;transition:all 0.2s}
 .channel-opt:hover{border-color:var(--primary);background:var(--surface)}
@@ -245,10 +267,8 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .channel-icon{font-size:24px;margin-bottom:4px}
 .channel-name{font-size:11px;font-weight:600}
 
-/* Order preview */
 .order-preview{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;max-height:250px;overflow-y:auto;color:var(--text)}
 
-/* Info boxes */
 .info-box{padding:14px;border-radius:12px;margin-bottom:12px;border-left:4px solid var(--primary);background:var(--surface);box-shadow:var(--shadow)}
 .info-box.success{background:rgba(16,185,129,0.08);border-color:var(--success)}
 .info-box.warning{background:rgba(245,158,11,0.08);border-color:var(--warning)}
@@ -256,7 +276,6 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .info-box-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .info-box-text{font-size:13px;color:var(--text-2);line-height:1.6}
 
-/* Toast */
 #toast-container{position:fixed;top:70px;right:14px;z-index:10001;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 28px)}
 .toast{padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;backdrop-filter:blur(20px);animation:slideIn 0.3s;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);font-size:13px;max-width:320px}
 @keyframes slideIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
@@ -265,7 +284,6 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .toast.warning{border-left:4px solid var(--warning)}
 .toast.info{border-left:4px solid var(--info)}
 
-/* Modal */
 .modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .modal.active{display:flex;animation:fadeIn 0.25s}
 .modal-content{background:var(--surface);border-radius:var(--radius-lg);max-width:500px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:scaleIn 0.25s}
@@ -277,12 +295,10 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .modal-body{padding:16px}
 .modal-foot{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
 
-/* Empty state */
 .empty-state{text-align:center;padding:50px 20px;color:var(--text-3)}
 .empty-icon{font-size:56px;margin-bottom:12px;opacity:0.5}
 .empty-text{font-size:14px;margin-bottom:16px}
 
-/* User profile */
 .profile-head{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;box-shadow:var(--shadow)}
 .profile-img{width:70px;height:70px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px;overflow:hidden;flex-shrink:0}
 .profile-img img{width:100%;height:100%;object-fit:cover}
@@ -291,43 +307,38 @@ main{max-width:1200px;margin:0 auto;padding:16px}
 .profile-email{font-size:12px;color:var(--text-3);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .profile-role{display:inline-block;padding:3px 10px;background:var(--gradient);color:#fff;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
 
-/* Tabs */
 .tabs{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:9px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:all 0.2s}
 .tab:hover{background:var(--surface-3);color:var(--text)}
 .tab.active{background:var(--gradient);border-color:transparent;color:#fff}
 
-/* Seller product form */
-.img-upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.img-upload-box{aspect-ratio:1;background:var(--surface-2);border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;color:var(--text-3);transition:all 0.2s;position:relative;overflow:hidden}
-.img-upload-box:hover{border-color:var(--primary);color:var(--primary)}
-.img-upload-box.has-img{border-style:solid;border-color:var(--primary)}
-.img-upload-box img{width:100%;height:100%;object-fit:cover}
-.img-upload-box .remove{position:absolute;top:4px;right:4px;width:22px;height:22px;background:var(--error);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-
-/* Footer */
 footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-top:1px solid var(--border);margin-top:30px}
 
-/* Scrollbar */
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.text-center{text-align:center}.text-sm{font-size:12px}.text-xs{font-size:11px}.font-bold{font-weight:700}.text-muted{color:var(--text-3)}
+.hidden{display:none!important}
+
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
-
-/* Utilities */
-.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.text-center{text-align:center}.text-sm{font-size:12px}.text-xs{font-size:11px}.font-bold{font-weight:700}.text-muted{color:var(--text-3)}
-.hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<!-- Splash -->
+<!-- Splash Screen -->
 <div id="splash">
-  <div class="splash-logo">🛒</div>
-  <div class="splash-title">ShopBridge</div>
-  <div class="splash-sub" data-i18n="splash_sub">Commerce OS para sa Pilipinas</div>
-  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  <div class="ph-flag"></div>
+  <div class="ph-sun"></div>
+  <div class="ph-mountains"></div>
+  <div class="ph-terraces"></div>
+  <div class="splash-particles" id="particles"></div>
+  <div class="splash-content">
+    <div class="splash-logo-3d">🛒</div>
+    <div class="splash-title">ShopBridge</div>
+    <div class="splash-sub" data-i18n="splash_sub">Commerce OS para sa Pilipinas</div>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  </div>
 </div>
 
 <!-- Demo banner -->
@@ -510,7 +521,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
 
 <!-- Main -->
 <main>
-  <!-- Store -->
   <section class="page active" id="page-store">
     <div class="page-head">
       <h1 class="page-title" data-i18n="store_title">Tindahan</h1>
@@ -519,8 +529,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
     <div class="categories" id="categories"></div>
     <div class="product-grid" id="productGrid"></div>
   </section>
-
-  <!-- Categories -->
   <section class="page" id="page-categories">
     <div class="page-head">
       <h1 class="page-title" data-i18n="categories_title">Lahat ng Kategorya</h1>
@@ -528,8 +536,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
     </div>
     <div class="product-grid" id="catGrid"></div>
   </section>
-
-  <!-- Deals -->
   <section class="page" id="page-deals">
     <div class="page-head">
       <h1 class="page-title" data-i18n="deals_title">🔥 Mga Deal</h1>
@@ -537,8 +543,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
     </div>
     <div class="product-grid" id="dealsGrid"></div>
   </section>
-
-  <!-- Cart -->
   <section class="page" id="page-cart">
     <div class="page-head">
       <h1 class="page-title" data-i18n="cart_title">Bakya</h1>
@@ -568,8 +572,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
       <button class="btn btn-success btn-block mt-2" id="copyOrder" style="display:none" data-i18n="cart_copy">I-copy at I-send</button>
     </div>
   </section>
-
-  <!-- Orders -->
   <section class="page" id="page-orders">
     <div class="page-head">
       <h1 class="page-title" data-i18n="orders_title">Mga Order</h1>
@@ -577,8 +579,6 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
     </div>
     <div id="ordersList"></div>
   </section>
-
-  <!-- Favorites -->
   <section class="page" id="page-favorites">
     <div class="page-head">
       <h1 class="page-title" data-i18n="favorites_title">❤️ Paborito</h1>
@@ -586,72 +586,37 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
     </div>
     <div class="product-grid" id="favGrid"></div>
   </section>
-
-  <!-- Address -->
   <section class="page" id="page-address">
     <div class="page-head">
       <h1 class="page-title" data-i18n="address_title">Address (Barangay Model)</h1>
       <p class="page-sub" data-i18n="address_sub">I-save ang iyong delivery address</p>
     </div>
     <div class="card">
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_name">Buong Pangalan *</label>
-        <input type="text" class="form-input" id="addrName" placeholder="Juan dela Cruz">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_phone">Mobile Number *</label>
-        <input type="text" class="form-input" id="addrPhone" placeholder="+63 9XX XXX XXXX">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_region">Rehiyon</label>
-        <input type="text" class="form-input" id="addrRegion" placeholder="NCR, Region IV-A">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_city">Lungsod / Bayan *</label>
-        <input type="text" class="form-input" id="addrCity" placeholder="Quezon City">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_brgy">Barangay (Mahalaga!) *</label>
-        <input type="text" class="form-input" id="addrBrgy" placeholder="Barangay Holy Spirit">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_purok">Purok / Kalye / Subdivision</label>
-        <input type="text" class="form-input" id="addrPurok" placeholder="Purok 5, Street 10">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="address_landmark">Landmark</label>
-        <input type="text" class="form-input" id="addrLandmark" placeholder="Tapat ng Jollibee">
-      </div>
+      <div class="form-group"><label class="form-label" data-i18n="address_name">Buong Pangalan *</label><input type="text" class="form-input" id="addrName" placeholder="Juan dela Cruz"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_phone">Mobile Number *</label><input type="text" class="form-input" id="addrPhone" placeholder="+63 9XX XXX XXXX"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_region">Rehiyon</label><input type="text" class="form-input" id="addrRegion" placeholder="NCR, Region IV-A"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_city">Lungsod / Bayan *</label><input type="text" class="form-input" id="addrCity" placeholder="Quezon City"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_brgy">Barangay (Mahalaga!) *</label><input type="text" class="form-input" id="addrBrgy" placeholder="Barangay Holy Spirit"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_purok">Purok / Kalye / Subdivision</label><input type="text" class="form-input" id="addrPurok" placeholder="Purok 5, Street 10"></div>
+      <div class="form-group"><label class="form-label" data-i18n="address_landmark">Landmark</label><input type="text" class="form-input" id="addrLandmark" placeholder="Tapat ng Jollibee"></div>
       <button class="btn btn-primary btn-block" id="saveAddress" data-i18n="address_save">I-save ang Address</button>
     </div>
   </section>
-
-  <!-- My Products (seller) -->
   <section class="page" id="page-my-products">
     <div class="page-head flex justify-between items-center">
-      <div>
-        <h1 class="page-title" data-i18n="my_products_title">Aking Produkto</h1>
-        <p class="page-sub" data-i18n="my_products_sub">I-manage ang iyong mga listing</p>
-      </div>
+      <div><h1 class="page-title" data-i18n="my_products_title">Aking Produkto</h1><p class="page-sub" data-i18n="my_products_sub">I-manage ang iyong mga listing</p></div>
       <button class="btn btn-primary btn-sm" id="addProductBtn" data-i18n="add_product">➕ Magdagdag</button>
     </div>
     <div id="myProductsList"></div>
   </section>
-
-  <!-- Add Product (shortcut) -->
   <section class="page" id="page-add-product">
     <div class="page-head">
       <h1 class="page-title" data-i18n="add_product_title">Magdagdag ng Produkto</h1>
       <p class="page-sub" data-i18n="add_product_sub">I-publish ang iyong produkto sa ShopBridge</p>
     </div>
-    <div class="info-box warning">
-      <div class="info-box-title">⚠️ <span data-i18n="seller_required">Kailangan ng seller account</span></div>
-      <p class="info-box-text" data-i18n="seller_required_text">Mag-login bilang seller o mag-register para makapagdagdag ng produkto.</p>
-    </div>
+    <div class="info-box warning"><div class="info-box-title">⚠️ <span data-i18n="seller_required">Kailangan ng seller account</span></div><p class="info-box-text" data-i18n="seller_required_text">Mag-login bilang seller o mag-register para makapagdagdag ng produkto.</p></div>
     <button class="btn btn-primary btn-block" id="openAddProduct" data-i18n="start_adding">Simulan ang pagdagdag</button>
   </section>
-
-  <!-- Profile -->
   <section class="page" id="page-profile">
     <div class="page-head">
       <h1 class="page-title" data-i18n="profile_title">Aking Profile</h1>
@@ -666,62 +631,30 @@ footer{text-align:center;padding:20px;color:var(--text-3);font-size:11px;border-
       </div>
     </div>
     <div class="card">
-      <div class="form-group">
-        <label class="form-label" data-i18n="profile_photo_url">Photo URL</label>
-        <input type="text" class="form-input" id="profilePhotoUrl" placeholder="https://...">
-        <div class="form-hint" data-i18n="profile_photo_hint">I-paste ang URL ng iyong larawan</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="profile_phone">Telepono</label>
-        <input type="text" class="form-input" id="profilePhone" placeholder="+63...">
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="profile_bio">Bio / Deskripsyon</label>
-        <textarea class="form-textarea" id="profileBio" placeholder="Ilarawan ang iyong sarili o tindahan..."></textarea>
-      </div>
+      <div class="form-group"><label class="form-label" data-i18n="profile_photo_url">Photo URL</label><input type="text" class="form-input" id="profilePhotoUrl" placeholder="https://..."><div class="form-hint" data-i18n="profile_photo_hint">I-paste ang URL ng iyong larawan</div></div>
+      <div class="form-group"><label class="form-label" data-i18n="profile_phone">Telepono</label><input type="text" class="form-input" id="profilePhone" placeholder="+63..."></div>
+      <div class="form-group"><label class="form-label" data-i18n="profile_bio">Bio / Deskripsyon</label><textarea class="form-textarea" id="profileBio" placeholder="Ilarawan ang iyong sarili o tindahan..."></textarea></div>
       <button class="btn btn-primary btn-block" id="saveProfile" data-i18n="save_profile">I-save ang Profile</button>
     </div>
     <button class="btn btn-danger btn-block mt-3" id="logoutBtn" data-i18n="logout">Mag-logout</button>
   </section>
-
-  <!-- Compliance -->
   <section class="page" id="page-compliance">
     <div class="page-head">
       <h1 class="page-title" data-i18n="compliance_title">Compliance (NPC & BIR)</h1>
       <p class="page-sub" data-i18n="compliance_sub">Data Privacy Act 2012 (RA 10173) at BIR receipt</p>
     </div>
-    <div class="info-box success">
-      <div class="info-box-title">✅ <span data-i18n="compliance_npc_title">NPC Compliance</span></div>
-      <p class="info-box-text" data-i18n="compliance_npc_text">Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel.</p>
-    </div>
-    <div class="info-box success">
-      <div class="info-box-title">🧾 <span data-i18n="compliance_bir_title">BIR Receipt</span></div>
-      <p class="info-box-text" data-i18n="compliance_bir_text">Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total, at Seller TIN placeholder.</p>
-    </div>
-    <div class="info-box warning">
-      <div class="info-box-title">🔒 <span data-i18n="compliance_privacy_title">Zero-Knowledge Architecture</span></div>
-      <p class="info-box-text" data-i18n="compliance_privacy_text">Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking.</p>
-    </div>
+    <div class="info-box success"><div class="info-box-title">✅ <span data-i18n="compliance_npc_title">NPC Compliance</span></div><p class="info-box-text" data-i18n="compliance_npc_text">Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel.</p></div>
+    <div class="info-box success"><div class="info-box-title">🧾 <span data-i18n="compliance_bir_title">BIR Receipt</span></div><p class="info-box-text" data-i18n="compliance_bir_text">Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total, at Seller TIN placeholder.</p></div>
+    <div class="info-box warning"><div class="info-box-title">🔒 <span data-i18n="compliance_privacy_title">Zero-Knowledge Architecture</span></div><p class="info-box-text" data-i18n="compliance_privacy_text">Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking.</p></div>
   </section>
-
-  <!-- About -->
   <section class="page" id="page-about">
     <div class="page-head">
       <h1 class="page-title" data-i18n="about_title">Tungkol sa ShopBridge</h1>
       <p class="page-sub" data-i18n="about_sub">Ang thesis at vision ng platform</p>
     </div>
-    <div class="info-box success">
-      <div class="info-box-title">🇵🇭 <span data-i18n="about_native_title">Native Stack para sa Pilipinas</span></div>
-      <p class="info-box-text" data-i18n="about_native_text">Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.</p>
-    </div>
-    <div class="info-box">
-      <div class="info-box-title">🗣️ <span data-i18n="about_lang_title">Multi-Language Support</span></div>
-      <p class="info-box-text" data-i18n="about_lang_text">Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).</p>
-    </div>
-    <div class="info-box">
-      <div class="info-box-title">🛡️ <span data-i18n="about_gov_title">Governance & Privacy</span></div>
-      <p class="info-box-text" data-i18n="about_gov_text">Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture.</p>
-    </div>
+    <div class="info-box success"><div class="info-box-title">🇵🇭 <span data-i18n="about_native_title">Native Stack para sa Pilipinas</span></div><p class="info-box-text" data-i18n="about_native_text">Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T/Ninja Van/LBC. Address: Barangay + Purok + Landmark.</p></div>
+    <div class="info-box"><div class="info-box-title">🗣️ <span data-i18n="about_lang_title">Multi-Language Support</span></div><p class="info-box-text" data-i18n="about_lang_text">Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).</p></div>
+    <div class="info-box"><div class="info-box-title">🛡️ <span data-i18n="about_gov_title">Governance & Privacy</span></div><p class="info-box-text" data-i18n="about_gov_text">Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture.</p></div>
   </section>
 </main>
 
