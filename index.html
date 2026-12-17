@@ -8,15 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='56' text-anchor='middle'>🛒</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
---pri:#4f46e5;--pri2:#7c3aed;--sea:#0891b2;--mango:#f59e0b;--rose:#e11d48;
---ok:#059669;--warn:#d97706;--bad:#dc2626;--info:#2563eb;
---bg:#f4f6fb;--sur:#ffffff;--sur2:#eef1f8;--sur3:#dfe4f0;
---tx:#101426;--tx2:#4b5568;--tx3:#8a94a8;--bd:#dbe1ee;
---grad:linear-gradient(120deg,#4f46e5,#7c3aed 45%,#0891b2);
---sh:0 6px 18px rgba(23,29,60,.08);--sh2:0 18px 44px rgba(23,29,60,.16);
---r:14px;--r2:18px;
-}
+:root{--pri:#4f46e5;--pri2:#7c3aed;--sea:#0891b2;--mango:#f59e0b;--rose:#e11d48;--ok:#059669;--warn:#d97706;--bad:#dc2626;--info:#2563eb;--bg:#f4f6fb;--sur:#fff;--sur2:#eef1f8;--sur3:#dfe4f0;--tx:#101426;--tx2:#4b5568;--tx3:#8a94a8;--bd:#dbe1ee;--grad:linear-gradient(120deg,#4f46e5,#7c3aed 45%,#0891b2);--sh:0 6px 18px rgba(23,29,60,.08);--sh2:0 18px 44px rgba(23,29,60,.16);--r2:18px}
 [data-theme=dark]{--bg:#0a0f1f;--sur:#121a30;--sur2:#1a2440;--sur3:#263252;--tx:#eef2ff;--tx2:#b6c0d6;--tx3:#6d7a94;--bd:#263252;--sh:0 6px 18px rgba(0,0,0,.45);--sh2:0 18px 44px rgba(0,0,0,.6)}
 html{scroll-behavior:smooth;scrollbar-color:var(--pri2) var(--sur2)}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
@@ -24,7 +16,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 @keyframes aur{to{transform:translate3d(-2%,2%,0) scale(1.06)}}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--sur2)}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:8px;border:2px solid var(--sur2)}::-webkit-scrollbar-thumb:hover{background:var(--pri)}
 img{max-width:100%;display:block}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}input,select,textarea{font:inherit;color:inherit}
-/* SPLASH */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 38%,rgba(124,58,237,.22),transparent),radial-gradient(520px 300px at 50% 80%,rgba(8,145,178,.16),transparent),var(--bg);animation:sbAuto .55s ease 2.8s forwards}
 @keyframes sbAuto{to{opacity:0;visibility:hidden}}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility .5s}
@@ -38,23 +29,24 @@ img{max-width:100%;display:block}button{font:inherit;color:inherit;background:no
 .sp-bar i{display:block;height:100%;width:42%;border-radius:4px;background:var(--grad);animation:spLoad 1.15s ease-in-out infinite}
 @keyframes spLoad{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 .sp-skip{margin-top:14px;font-size:11px;color:var(--tx3)}
-/* BANNER + HEADER */
-.demo{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--mango),var(--rose));color:#fff;text-align:center;font-size:11.5px;font-weight:800;padding:8px 12px;letter-spacing:.3px}
-header{position:sticky;top:33px;z-index:59;display:flex;align-items:center;gap:8px;padding:9px 12px;background:color-mix(in srgb,var(--sur) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.top{position:sticky;top:0;z-index:60}
+.demo{background:linear-gradient(90deg,var(--mango),var(--rose));color:#fff;text-align:center;font-size:11.5px;font-weight:800;padding:8px 12px;letter-spacing:.3px}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:color-mix(in srgb,var(--sur) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
 .hbtn{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--sur2);border:1px solid var(--bd);border-radius:11px;font-size:16px;transition:.2s;position:relative}
 .hbtn:hover{background:var(--sur3);transform:translateY(-1px)}
 #back{display:none}#back.on{display:flex}
+#menu{flex-direction:column}
 #menu span{display:block;width:17px;height:2px;background:var(--tx);border-radius:2px;margin:2.5px 0;transition:.3s}
-#menu.on span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}#menu.on span:nth-child(2){opacity:0}#menu.on span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#menu.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}#menu.on span:nth-child(2){opacity:0}#menu.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .brand{font-size:19px;font-weight:900;letter-spacing:-.4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-.srch{flex:1;max-width:430px;position:relative}
+.srch{flex:1;min-width:150px;max-width:430px;position:relative}
 .srch input{width:100%;padding:9px 12px 9px 34px;background:var(--sur2);border:1px solid var(--bd);border-radius:11px;font-size:13px}
 .srch input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
 .srch::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.65}
-.hact{display:flex;gap:6px;margin-left:auto}
-select.lang{padding:8px 8px;background:var(--sur2);border:1px solid var(--bd);border-radius:11px;font-size:12px;font-weight:700}
+.hact{display:flex;gap:6px;margin-left:auto;align-items:center}
+select.lang{padding:8px;background:var(--sur2);border:1px solid var(--bd);border-radius:11px;font-size:12px;font-weight:700;max-width:118px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--rose);color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
-/* DRAWER */
+@media(max-width:640px){.srch{order:9;flex-basis:100%;max-width:none}.brand{font-size:17px}select.lang{max-width:104px}}
 #scrim{position:fixed;inset:0;z-index:70;background:rgba(8,11,25,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s}
 #scrim.on{opacity:1;visibility:visible}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:264px;z-index:71;background:var(--sur);border-right:1px solid var(--bd);box-shadow:var(--sh2);transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.25,1);overflow-y:auto;display:flex;flex-direction:column}
@@ -72,7 +64,6 @@ select.lang{padding:8px 8px;background:var(--sur2);border:1px solid var(--bd);bo
 .ditem.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.3)}
 .ditem i{font-style:normal;width:20px;text-align:center;font-size:15px}
 .dfoot{margin-top:auto;padding:14px 16px;border-top:1px solid var(--bd);font-size:10.5px;color:var(--tx3);text-align:center}
-/* LAYOUT */
 main{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
 .page{display:none}.page.on{display:block;animation:pgIn .35s ease}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -124,13 +115,12 @@ textarea.fi{min-height:92px;resize:vertical}
 .btn.d{background:var(--bad);color:#fff}
 .btn.w{width:100%}.btn.sm{padding:7px 12px;font-size:11.5px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>.fg{flex:1;min-width:130px}
-/* DETAIL */
 .modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;background:rgba(8,11,25,.6);backdrop-filter:blur(6px)}
 .modal.on{display:flex;animation:pgIn .25s}
 .mbox{background:var(--sur);border:1px solid var(--bd);border-radius:20px;width:100%;max-width:520px;margin:auto;box-shadow:var(--sh2);animation:mIn .3s cubic-bezier(.2,.9,.3,1.15)}
 .mbox.wide{max-width:940px}
 @keyframes mIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
-.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--sur);z-index:2;border-radius:20px 20px 0 0}
 .mtitle{font-size:15px;font-weight:900}
 .mx{width:32px;height:32px;border-radius:9px;background:var(--sur2);display:grid;place-items:center;font-size:14px;transition:.2s}
 .mx:hover{background:var(--sur3);transform:rotate(90deg)}
@@ -145,7 +135,7 @@ textarea.fi{min-height:92px;resize:vertical}
 .th.on{border-color:var(--pri);opacity:1}
 .th img{width:100%;height:100%;object-fit:cover}
 .dtitle{font-size:21px;font-weight:900;line-height:1.25}
-.drate{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px;color:var(--tx2);font-weight:700}
+.drate{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px;color:var(--tx2);font-weight:700;flex-wrap:wrap}
 .drate .st{color:var(--mango);font-size:14px;letter-spacing:1px}
 .dprice{font-size:31px;font-weight:900;color:var(--pri)}
 .dold{font-size:15px;color:var(--tx3);text-decoration:line-through;margin-left:8px;font-weight:600}
@@ -160,8 +150,8 @@ textarea.fi{min-height:92px;resize:vertical}
 .qb{width:28px;height:28px;border-radius:8px;background:var(--sur);font-weight:900;font-size:15px;transition:.15s}
 .qb:hover{background:var(--sur3)}
 .qv{min-width:24px;text-align:center;font-weight:900;font-size:14px}
-/* REVIEWS */
-.revhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.revwrap{margin-top:18px}
+.revhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
 .revtitle{font-size:16px;font-weight:900}
 .revsum{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--sur2);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:12px}
 @media(max-width:560px){.revsum{grid-template-columns:1fr}}
@@ -184,7 +174,6 @@ textarea.fi{min-height:92px;resize:vertical}
 .revform{background:var(--sur2);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px}
 .starin{display:flex;gap:5px;font-size:25px;margin:6px 0 10px;cursor:pointer}
 .starin span{color:var(--sur3);transition:.15s}.starin span.on{color:var(--mango)}
-/* CART */
 .citem{display:flex;gap:11px;padding:11px;background:var(--sur);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);margin-bottom:9px}
 .cimg{width:66px;height:66px;flex:none;border-radius:11px;overflow:hidden;background:var(--sur2);position:relative}
 .cimg .em{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}.cimg img{position:relative;width:100%;height:100%;object-fit:cover}
@@ -203,7 +192,6 @@ textarea.fi{min-height:92px;resize:vertical}
 .ch i{font-style:normal;font-size:22px;display:block;margin-bottom:4px}
 .ch b{font-size:11px}
 .oprev{background:var(--sur2);border:1px solid var(--bd);border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;white-space:pre-wrap;max-height:240px;overflow-y:auto;margin:12px 0}
-/* MISC */
 .ibox{border-left:4px solid var(--pri);background:var(--sur);border-radius:13px;padding:13px;box-shadow:var(--sh);margin-bottom:11px}
 .ibox.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--sur))}
 .ibox.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--sur))}
@@ -212,8 +200,8 @@ textarea.fi{min-height:92px;resize:vertical}
 .ibx{font-size:12.5px;color:var(--tx2);line-height:1.6}
 .empty{text-align:center;padding:46px 16px;color:var(--tx3)}
 .empty i{font-style:normal;font-size:52px;display:block;margin-bottom:10px;opacity:.55}
-.empty p{font-size:13.5px;font-weight:600}
-#toasts{position:fixed;top:76px;right:12px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:min(330px,calc(100vw - 24px))}
+.empty p{font-size:13.5px;font-weight:600;margin-bottom:14px}
+#toasts{position:fixed;top:12px;right:12px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:min(330px,calc(100vw - 24px))}
 .toast{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--sur);border:1px solid var(--bd);border-left:4px solid var(--ok);border-radius:12px;box-shadow:var(--sh2);font-size:12.5px;font-weight:700;animation:tIn .3s cubic-bezier(.2,.9,.3,1.2)}
 .toast.warn{border-left-color:var(--warn)}.toast.bad{border-left-color:var(--bad)}.toast.info{border-left-color:var(--info)}
 .toast.out{opacity:0;transform:translateX(30px);transition:.3s}
@@ -245,52 +233,28 @@ textarea.fi{min-height:92px;resize:vertical}
 .catTile b{font-size:14px}
 .catTile span{display:block;font-size:11px;color:var(--tx3);margin-top:3px}
 footer{padding:22px;text-align:center;font-size:11px;color:var(--tx3);border-top:1px solid var(--bd)}
-@media(max-width:640px){.srch{display:none}header{top:31px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
-
-<div id="splash">
-  <div class="sp-box">
-    <div class="sp-cart">🛒</div>
-    <div class="sp-name">ShopBridge</div>
-    <div class="sp-sub">Commerce OS para sa Pilipinas</div>
-    <div class="sp-bar"><i></i></div>
-    <div class="sp-skip">tap anywhere to enter · i-tap para pumasok</div>
-  </div>
-</div>
+<div id="splash"><div class="sp-box"><div class="sp-cart">🛒</div><div class="sp-name">ShopBridge</div><div class="sp-sub">Commerce OS para sa Pilipinas</div><div class="sp-bar"><i></i></div><div class="sp-skip">tap anywhere to enter · i-tap para pumasok</div></div></div>
 <script>
-(function(){
-  var done=false;
-  window.__sbEnter=function(){
-    if(done)return;done=true;
-    var s=document.getElementById('splash');
-    if(s){s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600);}
-  };
-  setTimeout(window.__sbEnter,1500);
-  var s=document.getElementById('splash');
-  if(s)s.addEventListener('click',window.__sbEnter);
-  window.addEventListener('error',function(){window.__sbEnter()});
-})();
+(function(){var done=false;window.__sbEnter=function(){if(done)return;done=true;var s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)}};setTimeout(window.__sbEnter,1500);var s=document.getElementById('splash');if(s)s.addEventListener('click',window.__sbEnter);window.addEventListener('error',function(){window.__sbEnter()})})();
 </script>
-
+<div class="top">
 <div class="demo">⚠️ <span data-i18n="demo">DEMO PRODUCTS — Mga produktong halimbawa lamang para sa demonstration</span></div>
-
 <header>
   <button class="hbtn" id="back" data-act="back" aria-label="Back">←</button>
   <button class="hbtn" id="menu" data-act="menu" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="brand">🛒 ShopBridge</div>
   <div class="srch"><input id="q" type="search" data-ph="search_ph" placeholder="Maghanap ng produkto..."></div>
   <div class="hact">
-    <select class="lang" id="lang" aria-label="Language">
-      <option value="fil">🇵🇭 Filipino</option><option value="en">🇬🇧 English</option><option value="ceb">🇵🇭 Cebuano</option>
-    </select>
+    <select class="lang" id="lang" aria-label="Language"><option value="fil">🇵🇭 Filipino</option><option value="en">🇬🇧 English</option><option value="ceb">🇵🇭 Cebuano</option></select>
     <button class="hbtn" id="theme" data-act="theme" aria-label="Theme">🌙</button>
     <button class="hbtn" data-act="nav" data-page="cart" aria-label="Cart">🛒<span class="badge" id="cbadge">0</span></button>
     <button class="hbtn" data-act="user" aria-label="Account">👤</button>
   </div>
 </header>
-
+</div>
 <div id="scrim" data-act="closeMenu"></div>
 <aside id="drawer">
   <div class="dhead"><div class="brand">🛒 ShopBridge</div><button class="mx" data-act="closeMenu">✕</button></div>
@@ -321,102 +285,56 @@ footer{padding:22px;text-align:center;font-size:11px;color:var(--tx3);border-top
   </nav>
   <div class="dfoot">ShopBridge 2026 ©</div>
 </aside>
-
 <div id="toasts"></div>
-
 <main>
   <section class="page on" id="pg-store">
     <div class="phead"><h1 class="ptitle" data-i18n="store_t">Tindahan</h1><p class="psub" data-i18n="store_s">Mag-browse ng mga produkto mula sa mga lokal na seller</p></div>
     <div class="pills" id="pills"></div>
     <div class="toolbar"><span class="count" id="rcount"></span>
-      <select class="sort" id="sort">
-        <option value="new" data-i18n="sort_new">Pinakabago</option>
-        <option value="pa" data-i18n="sort_pa">Presyo: mababa→mataas</option>
-        <option value="pd" data-i18n="sort_pd">Presyo: mataas→mababa</option>
-        <option value="rt" data-i18n="sort_rt">Pinakamataas na rating</option>
-        <option value="sd" data-i18n="sort_sd">Pinakamabili</option>
-      </select>
+      <select class="sort" id="sort"><option value="new" data-i18n="sort_new">Pinakabago</option><option value="pa" data-i18n="sort_pa">Presyo: mababa→mataas</option><option value="pd" data-i18n="sort_pd">Presyo: mataas→mababa</option><option value="rt" data-i18n="sort_rt">Pinakamataas na rating</option><option value="sd" data-i18n="sort_sd">Pinakamabili</option></select>
     </div>
     <div class="grid" id="grid"></div>
   </section>
-
-  <section class="page" id="pg-cats">
-    <div class="phead"><h1 class="ptitle" data-i18n="cats_t">Lahat ng Kategorya</h1><p class="psub" data-i18n="cats_s">Mag-explore ayon sa kategorya</p></div>
-    <div class="grid" id="catgrid"></div>
-  </section>
-
-  <section class="page" id="pg-deals">
-    <div class="phead"><h1 class="ptitle" data-i18n="deals_t">🔥 Mga Deal</h1><p class="psub" data-i18n="deals_s">Mga produktong may diskwento</p></div>
-    <div class="grid" id="dealgrid"></div>
-  </section>
-
+  <section class="page" id="pg-cats"><div class="phead"><h1 class="ptitle" data-i18n="cats_t">Lahat ng Kategorya</h1><p class="psub" data-i18n="cats_s">Mag-explore ayon sa kategorya</p></div><div class="grid" id="catgrid"></div></section>
+  <section class="page" id="pg-deals"><div class="phead"><h1 class="ptitle" data-i18n="deals_t">🔥 Mga Deal</h1><p class="psub" data-i18n="deals_s">Mga produktong may diskwento</p></div><div class="grid" id="dealgrid"></div></section>
   <section class="page" id="pg-cart">
     <div class="phead"><h1 class="ptitle" data-i18n="cart_t">Bakya</h1><p class="psub" data-i18n="cart_s">I-review ang iyong order</p></div>
-    <div id="cartlist"></div>
-    <div class="ctotal" id="ctotal">₱0.00</div>
+    <div id="cartlist"></div><div class="ctotal" id="ctotal">₱0.00</div>
     <div class="card" id="checkout">
       <div class="fg"><label class="fl" data-i18n="channel">Channel ng Checkout</label>
-        <div class="chgrid">
-          <button class="ch on" data-act="ch" data-ch="messenger"><i>💬</i><b>Messenger</b></button>
-          <button class="ch" data-act="ch" data-ch="viber"><i>📱</i><b>Viber</b></button>
-          <button class="ch" data-act="ch" data-ch="sms"><i>✉️</i><b>SMS</b></button>
-        </div>
+        <div class="chgrid"><button class="ch on" data-act="ch" data-ch="messenger"><i>💬</i><b>Messenger</b></button><button class="ch" data-act="ch" data-ch="viber"><i>📱</i><b>Viber</b></button><button class="ch" data-act="ch" data-ch="sms"><i>✉️</i><b>SMS</b></button></div>
       </div>
-      <div class="fg"><label class="fl" data-i18n="payment">Paraan ng Bayad</label>
-        <select class="fi" id="pay"><option value="cod">Cash on Delivery (COD)</option><option value="gcash">GCash</option><option value="maya">Maya</option></select>
-      </div>
+      <div class="fg"><label class="fl" data-i18n="payment">Paraan ng Bayad</label><select class="fi" id="pay"><option value="cod">Cash on Delivery (COD)</option><option value="gcash">GCash</option><option value="maya">Maya</option></select></div>
       <button class="btn p w" data-act="genorder" data-i18n="gen_order">Gumawa ng Order Message</button>
       <div class="oprev" id="oprev" style="display:none"></div>
       <button class="btn g w" id="copybtn" data-act="copyorder" style="display:none" data-i18n="copy_send">I-copy at I-send</button>
     </div>
   </section>
-
-  <section class="page" id="pg-orders">
-    <div class="phead"><h1 class="ptitle" data-i18n="orders_t">Mga Order</h1><p class="psub" data-i18n="orders_s">Iyong kasaysayan ng order</p></div>
-    <div id="orderlist"></div>
-  </section>
-
-  <section class="page" id="pg-favs">
-    <div class="phead"><h1 class="ptitle" data-i18n="favs_t">❤️ Paborito</h1><p class="psub" data-i18n="favs_s">Mga produktong naka-save mo</p></div>
-    <div class="grid" id="favgrid"></div>
-  </section>
-
+  <section class="page" id="pg-orders"><div class="phead"><h1 class="ptitle" data-i18n="orders_t">Mga Order</h1><p class="psub" data-i18n="orders_s">Iyong kasaysayan ng order</p></div><div id="orderlist"></div></section>
+  <section class="page" id="pg-favs"><div class="phead"><h1 class="ptitle" data-i18n="favs_t">❤️ Paborito</h1><p class="psub" data-i18n="favs_s">Mga produktong naka-save mo</p></div><div class="grid" id="favgrid"></div></section>
   <section class="page" id="pg-addr">
     <div class="phead"><h1 class="ptitle" data-i18n="addr_t">Address (Barangay Model)</h1><p class="psub" data-i18n="addr_s">I-save ang iyong delivery address</p></div>
     <div class="card">
       <div class="fg"><label class="fl" data-i18n="a_name">Buong Pangalan *</label><input class="fi" id="aName" placeholder="Juan dela Cruz"></div>
       <div class="fg"><label class="fl" data-i18n="a_phone">Mobile Number *</label><input class="fi" id="aPhone" placeholder="+63 9XX XXX XXXX"></div>
-      <div class="row">
-        <div class="fg"><label class="fl" data-i18n="a_region">Rehiyon</label><input class="fi" id="aRegion" placeholder="NCR"></div>
-        <div class="fg"><label class="fl" data-i18n="a_city">Lungsod / Bayan *</label><input class="fi" id="aCity" placeholder="Quezon City"></div>
-      </div>
+      <div class="row"><div class="fg"><label class="fl" data-i18n="a_region">Rehiyon</label><input class="fi" id="aRegion" placeholder="NCR"></div><div class="fg"><label class="fl" data-i18n="a_city">Lungsod / Bayan *</label><input class="fi" id="aCity" placeholder="Quezon City"></div></div>
       <div class="fg"><label class="fl" data-i18n="a_brgy">Barangay (Mahalaga!) *</label><input class="fi" id="aBrgy" placeholder="Barangay Holy Spirit"></div>
       <div class="fg"><label class="fl" data-i18n="a_purok">Purok / Kalye / Subdivision</label><input class="fi" id="aPurok" placeholder="Purok 5, Street 10"></div>
       <div class="fg"><label class="fl" data-i18n="a_land">Landmark</label><input class="fi" id="aLand" placeholder="Tapat ng Jollibee, pula ang gate"></div>
       <button class="btn p w" data-act="saveaddr" data-i18n="save_addr">I-save ang Address</button>
     </div>
   </section>
-
   <section class="page" id="pg-my">
-    <div class="phead row" style="align-items:center;justify-content:space-between">
-      <div><h1 class="ptitle" data-i18n="my_t">Aking Produkto</h1><p class="psub" data-i18n="my_s">I-manage ang iyong mga listing</p></div>
-      <button class="btn p sm" data-act="newprod">➕ <span data-i18n="nav_add">Magdagdag</span></button>
-    </div>
+    <div class="phead row" style="align-items:center;justify-content:space-between"><div><h1 class="ptitle" data-i18n="my_t">Aking Produkto</h1><p class="psub" data-i18n="my_s">I-manage ang iyong mga listing</p></div><button class="btn p sm" data-act="newprod">➕ <span data-i18n="nav_add">Magdagdag</span></button></div>
     <div id="mylist"></div>
   </section>
-
-  <section class="page" id="pg-profile">
-    <div class="phead"><h1 class="ptitle" data-i18n="profile_t">Aking Profile</h1><p class="psub" data-i18n="profile_s">I-manage ang iyong impormasyon</p></div>
-    <div id="profbody"></div>
-  </section>
-
+  <section class="page" id="pg-profile"><div class="phead"><h1 class="ptitle" data-i18n="profile_t">Aking Profile</h1><p class="psub" data-i18n="profile_s">I-manage ang iyong impormasyon</p></div><div id="profbody"></div></section>
   <section class="page" id="pg-comp">
     <div class="phead"><h1 class="ptitle" data-i18n="comp_t">Compliance (NPC & BIR)</h1><p class="psub" data-i18n="comp_s">Data Privacy Act 2012 (RA 10173) at BIR receipt</p></div>
     <div class="ibox ok"><div class="ibt">✅ <span data-i18n="comp_npc_t">NPC Compliance</span></div><p class="ibx" data-i18n="comp_npc">Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel (Messenger/Viber/SMS).</p></div>
     <div class="ibox ok"><div class="ibt">🧾 <span data-i18n="comp_bir_t">BIR Receipt</span></div><p class="ibx" data-i18n="comp_bir">Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total at Seller TIN placeholder.</p></div>
     <div class="ibox warn"><div class="ibt">🔒 <span data-i18n="comp_priv_t">Zero-Knowledge Architecture</span></div><p class="ibx" data-i18n="comp_priv">Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking, walang third-party access.</p></div>
   </section>
-
   <section class="page" id="pg-about">
     <div class="phead"><h1 class="ptitle" data-i18n="about_t">Tungkol sa ShopBridge</h1><p class="psub" data-i18n="about_s">Ang thesis at vision ng platform</p></div>
     <div class="ibox ok"><div class="ibt">🇵🇭 <span data-i18n="about_nat_t">Native Stack para sa Pilipinas</span></div><p class="ibx" data-i18n="about_nat">Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T / Ninja Van / LBC. Address: Barangay + Purok + Landmark.</p></div>
@@ -424,69 +342,44 @@ footer{padding:22px;text-align:center;font-size:11px;color:var(--tx3);border-top
     <div class="ibox"><div class="ibt">🛡️ <span data-i18n="about_gov_t">Governance & Privacy</span></div><p class="ibx" data-i18n="about_gov">Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture: ang data ng customer ay hindi lumalabas sa device hanggang i-send sa seller.</p></div>
   </section>
 </main>
-
 <footer>ShopBridge 2026 ©</footer>
-
-<!-- AUTH -->
 <div class="modal" id="m-auth"><div class="mbox">
   <div class="mhead"><div class="mtitle" id="authTitle">Mag-login</div><button class="mx" data-act="close">✕</button></div>
   <div class="mbody">
     <div class="tabs"><button class="tab on" data-act="authtab" data-tab="login" data-i18n="login">Login</button><button class="tab" data-act="authtab" data-tab="reg" data-i18n="register">Mag-register</button></div>
-    <div id="authLogin">
-      <div class="fg"><label class="fl" data-i18n="email">Email</label><input class="fi" id="liEmail" type="email" placeholder="juan@email.com"></div>
-      <div class="fg"><label class="fl" data-i18n="password">Password</label><input class="fi" id="liPass" type="password" placeholder="••••••••"></div>
-    </div>
-    <div id="authReg" style="display:none">
-      <div class="fg"><label class="fl" data-i18n="name">Pangalan</label><input class="fi" id="rgName" placeholder="Juan dela Cruz"></div>
-      <div class="fg"><label class="fl" data-i18n="email">Email</label><input class="fi" id="rgEmail" type="email" placeholder="juan@email.com"></div>
-      <div class="fg"><label class="fl" data-i18n="password">Password</label><input class="fi" id="rgPass" type="password" placeholder="min. 6 characters"></div>
-      <div class="fg"><label class="fl" data-i18n="role_q">Gusto mo bang maging seller?</label><select class="fi" id="rgRole"><option value="buyer" data-i18n="role_buyer">Buyer lang</option><option value="seller" data-i18n="role_seller">Gusto kong mag-sell</option></select></div>
-    </div>
+    <div id="authLogin"><div class="fg"><label class="fl" data-i18n="email">Email</label><input class="fi" id="liEmail" type="email" placeholder="juan@email.com"></div><div class="fg"><label class="fl" data-i18n="password">Password</label><input class="fi" id="liPass" type="password" placeholder="••••••••"></div></div>
+    <div id="authReg" style="display:none"><div class="fg"><label class="fl" data-i18n="name">Pangalan</label><input class="fi" id="rgName" placeholder="Juan dela Cruz"></div><div class="fg"><label class="fl" data-i18n="email">Email</label><input class="fi" id="rgEmail" type="email" placeholder="juan@email.com"></div><div class="fg"><label class="fl" data-i18n="password">Password</label><input class="fi" id="rgPass" type="password" placeholder="min. 6 characters"></div><div class="fg"><label class="fl" data-i18n="role_q">Gusto mo bang maging seller?</label><select class="fi" id="rgRole"><option value="buyer" data-i18n="role_buyer">Buyer lang</option><option value="seller" data-i18n="role_seller">Gusto kong mag-sell</option></select></div></div>
     <div class="err" id="authErr"></div>
   </div>
   <div class="mfoot"><button class="btn s" data-act="close" data-i18n="cancel">Kanselahin</button><button class="btn p" data-act="authsubmit" id="authBtn">Mag-login</button></div>
 </div></div>
-
-<!-- DETAIL -->
-<div class="modal" id="m-detail"><div class="mbox wide">
-  <div class="mhead"><div class="mtitle" data-i18n="detail">Detalye ng Produkto</div><button class="mx" data-act="close">✕</button></div>
-  <div class="mbody" id="detailBody"></div>
-</div></div>
-
-<!-- PRODUCT FORM -->
+<div class="modal" id="m-detail"><div class="mbox wide"><div class="mhead"><div class="mtitle" data-i18n="detail">Detalye ng Produkto</div><button class="mx" data-act="close">✕</button></div><div class="mbody" id="detailBody"></div></div></div>
 <div class="modal" id="m-form"><div class="mbox">
   <div class="mhead"><div class="mtitle" id="formTitle">Magdagdag ng Produkto</div><button class="mx" data-act="close">✕</button></div>
   <div class="mbody">
-    <div class="fg"><label class="fl" data-i18n="p_imgs">Mga Larawan (URL)</label>
-      <div class="imgs" id="imggrid"></div>
-      <div class="row"><input class="fi" id="imgUrl" placeholder="https://..." style="flex:1"><button class="btn s sm" data-act="addimg" data-i18n="add_img">Idagdag</button></div>
-      <div class="hint" data-i18n="img_hint">1–6 na larawan. Ang una ang cover.</div>
+    <div class="fg"><label class="fl" data-i18n="p_imgs">Mga Larawan</label><div class="imgs" id="imggrid"></div>
+      <div class="row"><input class="fi" id="imgUrl" placeholder="https://..." style="flex:1"><button class="btn s sm" data-act="addimg" data-i18n="add_img">Idagdag</button><button class="btn s sm" data-act="pickimg">📷</button></div>
+      <input type="file" id="imgFile" accept="image/*" multiple hidden>
+      <div class="hint" data-i18n="img_hint">1–6 na larawan. Ang una ang cover. Pwede ring mag-upload mula sa device.</div>
     </div>
     <div class="fg"><label class="fl" data-i18n="p_video">Video URL (opsyonal, .mp4)</label><input class="fi" id="fVideo" placeholder="https://...mp4"></div>
     <div class="fg"><label class="fl" data-i18n="p_name">Pangalan ng Produkto *</label><input class="fi" id="fName" placeholder="Barong Tagalog Premium"></div>
     <div class="fg"><label class="fl" data-i18n="p_cat">Kategorya *</label><select class="fi" id="fCat"><option value="fashion">Fashion</option><option value="food">Food / Pagkain</option><option value="accessories">Accessories</option><option value="home">Home</option><option value="electronics">Electronics</option></select></div>
-    <div class="row">
-      <div class="fg"><label class="fl" data-i18n="p_price">Presyo (₱) *</label><input class="fi" id="fPrice" type="number" min="0" step="0.01" placeholder="1500"></div>
-      <div class="fg"><label class="fl" data-i18n="p_old">Dating presyo (₱)</label><input class="fi" id="fOld" type="number" min="0" step="0.01" placeholder="2000"></div>
-      <div class="fg"><label class="fl" data-i18n="p_stock">Stock *</label><input class="fi" id="fStock" type="number" min="0" placeholder="10"></div>
-    </div>
+    <div class="row"><div class="fg"><label class="fl" data-i18n="p_price">Presyo (₱) *</label><input class="fi" id="fPrice" type="number" min="0" step="0.01" placeholder="1500"></div><div class="fg"><label class="fl" data-i18n="p_old">Dating presyo (₱)</label><input class="fi" id="fOld" type="number" min="0" step="0.01" placeholder="2000"></div><div class="fg"><label class="fl" data-i18n="p_stock">Stock *</label><input class="fi" id="fStock" type="number" min="0" placeholder="10"></div></div>
     <div class="fg"><label class="fl" data-i18n="p_desc">Deskripsyon *</label><textarea class="fi" id="fDesc" placeholder="Ilarawan ang iyong produkto..."></textarea></div>
     <div class="err" id="formErr"></div>
   </div>
   <div class="mfoot"><button class="btn s" data-act="close" data-i18n="cancel">Kanselahin</button><button class="btn p" data-act="saveprod" data-i18n="save">I-save</button></div>
 </div></div>
-
 <script>
 "use strict";
-/* ---------- helpers ---------- */
-var $=function(s){return document.querySelector(s)};
-var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var DB={get:function(k,d){try{var v=JSON.parse(localStorage.getItem("sb_"+k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem("sb_"+k,JSON.stringify(v))}catch(e){}}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var DB={get:function(k,d){try{var v=JSON.parse(localStorage.getItem("sb_"+k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem("sb_"+k,JSON.stringify(v));return true}catch(e){return false}}};
 var S={lang:DB.get("lang","fil"),theme:DB.get("theme","light"),user:DB.get("user",null),cart:DB.get("cart",[]),favs:DB.get("favs",[]),orders:DB.get("orders",[]),addr:DB.get("addr",{}),liked:DB.get("liked",[]),page:"store",hist:[],cat:"all",q:"",sort:"new",ch:"messenger",editId:null,imgs:[],rating:0,dqty:1,dpid:null,authTab:"login",undo:null,lastMsg:""};
 var L={
-fil:{demo:"DEMO PRODUCTS — Mga produktong halimbawa lamang para sa demonstration",search_ph:"Maghanap ng produkto...",sec_shop:"TINDA",sec_acc:"AKAUNT",sec_sell:"SELLER",sec_more:"IBA PA",nav_store:"Tindahan",nav_cats:"Kategorya",nav_deals:"Mga Deal",nav_cart:"Bakya",nav_orders:"Mga Order",nav_favs:"Paborito",nav_addr:"Address",nav_profile:"Profile",nav_my:"Aking Produkto",nav_add:"Magdagdag",nav_comp:"Compliance",nav_about:"Tungkol",store_t:"Tindahan",store_s:"Mag-browse ng mga produkto mula sa mga lokal na seller",cats_t:"Lahat ng Kategorya",cats_s:"Mag-explore ayon sa kategorya",deals_t:"🔥 Mga Deal",deals_s:"Mga produktong may diskwento",cart_t:"Bakya",cart_s:"I-review ang iyong order",orders_t:"Mga Order",orders_s:"Iyong kasaysayan ng order",favs_t:"❤️ Paborito",favs_s:"Mga produktong naka-save mo",addr_t:"Address (Barangay Model)",addr_s:"I-save ang iyong delivery address",my_t:"Aking Produkto",my_s:"I-manage ang iyong mga listing",profile_t:"Aking Profile",profile_s:"I-manage ang iyong impormasyon",comp_t:"Compliance (NPC & BIR)",comp_s:"Data Privacy Act 2012 (RA 10173) at BIR receipt",about_t:"Tungkol sa ShopBridge",about_s:"Ang thesis at vision ng platform",sort_new:"Pinakabago",sort_pa:"Presyo: mababa→mataas",sort_pd:"Presyo: mataas→mababa",sort_rt:"Pinakamataas na rating",sort_sd:"Pinakamabili",all:"Lahat",fashion:"Fashion",food:"Pagkain",accessories:"Accessories",home:"Home",electronics:"Electronics",add_cart:"Idagdag sa Cart",added:"Idinagdag sa bakya!",buy:"Bilhin Ngayon",reviews:"Mga Review",write_rev:"Magsulat ng review",your_rating:"Ang iyong rating",comment_ph:"Isulat ang iyong karanasan sa produktong ito...",submit_rev:"I-submit ang Review",rev_thanks:"Salamat sa iyong review!",no_rev:"Wala pang review. Maging una!",likes:"gusto",sold:"nabili",stock:"Stock",left:"natira",low_stock:"Mababa na ang stock!",free_ship:"Libreng shipping",verified:"Beripikado",official:"Opisyal na Tindahan",qty:"Dami",total:"Kabuuan",empty_cart:"Walang laman ang bakya mo. Mag-add ng produkto sa Tindahan.",empty_orders:"Wala ka pang order.",empty_favs:"Wala ka pang naka-save na produkto.",empty_my:"Wala ka pang produkto. Magdagdag ngayon!",empty_search:"Walang nakitang produkto.",channel:"Channel ng Checkout",payment:"Paraan ng Bayad",gen_order:"Gumawa ng Order Message",copy_send:"I-copy at I-send",order_ok:"Nagawa na ang order message!",copied:"Na-copy na! I-paste sa chat ng seller.",need_login:"Mag-login muna para mag-order.",need_addr:"I-save muna ang iyong address (Barangay required).",a_name:"Buong Pangalan *",a_phone:"Mobile Number *",a_region:"Rehiyon",a_city:"Lungsod / Bayan *",a_brgy:"Barangay (Mahalaga!) *",a_purok:"Purok / Kalye / Subdivision",a_land:"Landmark",save_addr:"I-save ang Address",addr_saved:"Na-save ang address!",addr_req:"Punan ang mga field na may *.",login:"Login",register:"Mag-register",email:"Email",password:"Password",name:"Pangalan",role_q:"Gusto mo bang maging seller?",role_buyer:"Buyer lang",role_seller:"Gusto kong mag-sell",login_ok:"Matagumpay na nag-login!",reg_ok:"Welcome sa ShopBridge!",login_err:"Mali ang email o password.",reg_err:"Kumpletohin ang lahat ng field (password min. 6).",email_taken:"Ginagamit na ang email na ito.",logout:"Mag-logout",logout_ok:"Nag-logout ka na.",become_seller:"Maging Seller",p_imgs:"Mga Larawan (URL)",add_img:"Idagdag",img_hint:"1–6 na larawan. Ang una ang cover.",p_video:"Video URL (opsyonal, .mp4)",p_name:"Pangalan ng Produkto *",p_cat:"Kategorya *",p_price:"Presyo (₱) *",p_old:"Dating presyo (₱)",p_stock:"Stock *",p_desc:"Deskripsyon *",save:"I-save",cancel:"Kanselahin",prod_saved:"Na-publish ang produkto!",prod_req:"Kumpletohin ang mga field na may * at magdagdag ng larawan.",edit:"I-edit",del:"Tanggalin",deleted:"Natanggal.",undo:"I-undo",detail:"Detalye ng Produkto",desc:"Deskripsyon",video:"Video ng produkto",login_to_rev:"Mag-login para magsulat ng review.",guest:"Bisita",guest_role:"hindi naka-login",buyer:"Buyer",seller:"Seller",results:"produkto",prof_photo:"Photo URL",prof_phone:"Telepono",prof_bio:"Bio / Deskripsyon",save_profile:"I-save ang Profile",profile_saved:"Na-update ang profile!",login_cta:"Mag-login o Mag-register",comp_npc_t:"NPC Compliance",comp_npc:"Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel (Messenger/Viber/SMS).",comp_bir_t:"BIR Receipt",comp_bir:"Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total at Seller TIN placeholder.",comp_priv_t:"Zero-Knowledge Architecture",comp_priv:"Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking, walang third-party access.",about_nat_t:"Native Stack para sa Pilipinas",about_nat:"Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T / Ninja Van / LBC. Address: Barangay + Purok + Landmark.",about_lang_t:"Multi-Language Support",about_lang:"Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).",about_gov_t:"Governance & Privacy",about_gov:"Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture: ang data ng customer ay hindi lumalabas sa device hanggang i-send sa seller.",days:"araw ang nakalipas",hrs:"oras ang nakalipas",now:"ngayon lang",items:"items",status:"Status",pending:"pending"},
-en:{demo:"DEMO PRODUCTS — Example products for demonstration only",search_ph:"Search products...",sec_shop:"SHOP",sec_acc:"ACCOUNT",sec_sell:"SELLER",sec_more:"MORE",nav_store:"Store",nav_cats:"Categories",nav_deals:"Deals",nav_cart:"Cart",nav_orders:"Orders",nav_favs:"Favorites",nav_addr:"Address",nav_profile:"Profile",nav_my:"My Products",nav_add:"Add Product",nav_comp:"Compliance",nav_about:"About",store_t:"Store",store_s:"Browse products from local sellers",cats_t:"All Categories",cats_s:"Explore by category",deals_t:"🔥 Deals",deals_s:"Discounted products",cart_t:"Cart",cart_s:"Review your order",orders_t:"Orders",orders_s:"Your order history",favs_t:"❤️ Favorites",favs_s:"Products you saved",addr_t:"Address (Barangay Model)",addr_s:"Save your delivery address",my_t:"My Products",my_s:"Manage your listings",profile_t:"My Profile",profile_s:"Manage your information",comp_t:"Compliance (NPC & BIR)",comp_s:"Data Privacy Act 2012 (RA 10173) & BIR receipt",about_t:"About ShopBridge",about_s:"The thesis and vision of the platform",sort_new:"Newest",sort_pa:"Price: low→high",sort_pd:"Price: high→low",sort_rt:"Top rated",sort_sd:"Best selling",all:"All",fashion:"Fashion",food:"Food",accessories:"Accessories",home:"Home",electronics:"Electronics",add_cart:"Add to Cart",added:"Added to cart!",buy:"Buy Now",reviews:"Reviews",write_rev:"Write a review",your_rating:"Your rating",comment_ph:"Share your experience with this product...",submit_rev:"Submit Review",rev_thanks:"Thanks for your review!",no_rev:"No reviews yet. Be the first!",likes:"likes",sold:"sold",stock:"Stock",left:"left",low_stock:"Low stock!",free_ship:"Free shipping",verified:"Verified",official:"Official Store",qty:"Qty",total:"Total",empty_cart:"Your cart is empty. Add products from the Store.",empty_orders:"No orders yet.",empty_favs:"No saved products yet.",empty_my:"No products yet. Add your first one!",empty_search:"No products found.",channel:"Checkout Channel",payment:"Payment Method",gen_order:"Generate Order Message",copy_send:"Copy & Send",order_ok:"Order message generated!",copied:"Copied! Paste it in the seller's chat.",need_login:"Please login first to order.",need_addr:"Save your address first (Barangay required).",a_name:"Full Name *",a_phone:"Mobile Number *",a_region:"Region",a_city:"City / Municipality *",a_brgy:"Barangay (Required!) *",a_purok:"Purok / Street / Subdivision",a_land:"Landmark",save_addr:"Save Address",addr_saved:"Address saved!",addr_req:"Fill the fields marked *.",login:"Login",register:"Register",email:"Email",password:"Password",name:"Name",role_q:"Want to be a seller?",role_buyer:"Buyer only",role_seller:"I want to sell",login_ok:"Login successful!",reg_ok:"Welcome to ShopBridge!",login_err:"Wrong email or password.",reg_err:"Complete all fields (password min. 6).",email_taken:"This email is already in use.",logout:"Logout",logout_ok:"You are logged out.",become_seller:"Become a Seller",p_imgs:"Images (URL)",add_img:"Add",img_hint:"1–6 images. The first is the cover.",p_video:"Video URL (optional, .mp4)",p_name:"Product Name *",p_cat:"Category *",p_price:"Price (₱) *",p_old:"Old price (₱)",p_stock:"Stock *",p_desc:"Description *",save:"Save",cancel:"Cancel",prod_saved:"Product published!",prod_req:"Complete the * fields and add at least one image.",edit:"Edit",del:"Delete",deleted:"Deleted.",undo:"Undo",detail:"Product Detail",desc:"Description",video:"Product video",login_to_rev:"Login to write a review.",guest:"Guest",guest_role:"not logged in",buyer:"Buyer",seller:"Seller",results:"products",prof_photo:"Photo URL",prof_phone:"Phone",prof_bio:"Bio / Description",save_profile:"Save Profile",profile_saved:"Profile updated!",login_cta:"Login or Register",comp_npc_t:"NPC Compliance",comp_npc:"No central database. Customer data is processed locally and sent only to the seller via secure channel (Messenger/Viber/SMS).",comp_bir_t:"BIR Receipt",comp_bir:"Every order generates a text-based receipt with Serial Number, Date, Items, Total and Seller TIN placeholder.",comp_priv_t:"Zero-Knowledge Architecture",comp_priv:"All data stays on your device. No server, no tracking, no third-party access.",about_nat_t:"Native Stack for the Philippines",about_nat:"Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T / Ninja Van / LBC. Address: Barangay + Purok + Landmark.",about_lang_t:"Multi-Language Support",about_lang:"Buyer UI in Filipino/Taglish. Seller/Contract in English. Regional support for Cebuano (Bisaya).",about_gov_t:"Governance & Privacy",about_gov:"Compliant with Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture: customer data never leaves the device until sent to the seller.",days:"days ago",hrs:"hours ago",now:"just now",items:"items",status:"Status",pending:"pending"},
-ceb:{nav_store:"Tindahan",nav_cart:"Bakya",nav_orders:"Mga Order",nav_favs:"Paborito",nav_my:"Akong Produkto",nav_add:"Idugang",store_t:"Tindahan",store_s:"Tan-awa ang mga produkto gikan sa lokal nga mga seller",cart_t:"Bakya",cart_s:"I-review ang imong order",add_cart:"Idugang sa Cart",added:"Gidugang sa bakya!",buy:"Palita Karon",empty_cart:"Walay sulod ang bakya. Pag-add og produkto sa Tindahan.",empty_search:"Walay nakitang produkto.",all:"Tanan",food:"Pagkaon",reviews:"Mga Review",no_rev:"Wala pay review. Ikaw ang una!",sold:"nabaligya",stock:"Stock",left:"nahibilin",total:"Total",qty:"Daghan",gen_order:"Himoa ang Order Message",copy_send:"I-copy ug I-send",order_ok:"Nahimo na ang order message!",copied:"Na-copy na! I-paste sa chat sa seller.",save_addr:"I-save ang Address",addr_saved:"Na-save ang address!",login:"Login",register:"Mag-register",save:"I-save",cancel:"Kanselahon",del:"Papason",deleted:"Napapas.",undo:"I-undo",edit:"I-edit",guest:"Bisita",results:"produkto",free_ship:"Libreng shipping",low_stock:"Gamay na ang stock!"}
+fil:{demo:"DEMO PRODUCTS — Mga produktong halimbawa lamang para sa demonstration",search_ph:"Maghanap ng produkto...",sec_shop:"TINDA",sec_acc:"AKAUNT",sec_sell:"SELLER",sec_more:"IBA PA",nav_store:"Tindahan",nav_cats:"Kategorya",nav_deals:"Mga Deal",nav_cart:"Bakya",nav_orders:"Mga Order",nav_favs:"Paborito",nav_addr:"Address",nav_profile:"Profile",nav_my:"Aking Produkto",nav_add:"Magdagdag",nav_comp:"Compliance",nav_about:"Tungkol",store_t:"Tindahan",store_s:"Mag-browse ng mga produkto mula sa mga lokal na seller",cats_t:"Lahat ng Kategorya",cats_s:"Mag-explore ayon sa kategorya",deals_t:"🔥 Mga Deal",deals_s:"Mga produktong may diskwento",cart_t:"Bakya",cart_s:"I-review ang iyong order",orders_t:"Mga Order",orders_s:"Iyong kasaysayan ng order",favs_t:"❤️ Paborito",favs_s:"Mga produktong naka-save mo",addr_t:"Address (Barangay Model)",addr_s:"I-save ang iyong delivery address",my_t:"Aking Produkto",my_s:"I-manage ang iyong mga listing",profile_t:"Aking Profile",profile_s:"I-manage ang iyong impormasyon",comp_t:"Compliance (NPC & BIR)",comp_s:"Data Privacy Act 2012 (RA 10173) at BIR receipt",about_t:"Tungkol sa ShopBridge",about_s:"Ang thesis at vision ng platform",sort_new:"Pinakabago",sort_pa:"Presyo: mababa→mataas",sort_pd:"Presyo: mataas→mababa",sort_rt:"Pinakamataas na rating",sort_sd:"Pinakamabili",all:"Lahat",fashion:"Fashion",food:"Pagkain",accessories:"Accessories",home:"Home",electronics:"Electronics",add_cart:"Idagdag sa Cart",added:"Idinagdag sa bakya!",buy:"Bilhin Ngayon",reviews:"Mga Review",write_rev:"Magsulat ng review",your_rating:"Ang iyong rating",comment_ph:"Isulat ang iyong karanasan sa produktong ito...",submit_rev:"I-submit ang Review",rev_thanks:"Salamat sa iyong review!",no_rev:"Wala pang review. Maging una!",likes:"gusto",sold:"nabili",stock:"Stock",left:"natira",low_stock:"Mababa na ang stock!",oos:"Ubos na ang stock.",free_ship:"Libreng shipping",verified:"Beripikado",official:"Opisyal na Tindahan",qty:"Dami",total:"Kabuuan",empty_cart:"Walang laman ang bakya mo.",empty_orders:"Wala ka pang order.",empty_favs:"Wala ka pang naka-save na produkto.",empty_my:"Wala ka pang produkto. Magdagdag ngayon!",empty_search:"Walang nakitang produkto.",go_store:"Pumunta sa Tindahan",channel:"Channel ng Checkout",payment:"Paraan ng Bayad",gen_order:"Gumawa ng Order Message",copy_send:"I-copy at I-send",order_ok:"Nagawa na ang order message!",copied:"Na-copy na! I-paste sa chat ng seller.",need_login:"Mag-login muna para mag-order.",need_addr:"I-save muna ang iyong address (Barangay required).",a_name:"Buong Pangalan *",a_phone:"Mobile Number *",a_region:"Rehiyon",a_city:"Lungsod / Bayan *",a_brgy:"Barangay (Mahalaga!) *",a_purok:"Purok / Kalye / Subdivision",a_land:"Landmark",save_addr:"I-save ang Address",addr_saved:"Na-save ang address!",addr_req:"Punan ang mga field na may *.",login:"Login",register:"Mag-register",email:"Email",password:"Password",name:"Pangalan",role_q:"Gusto mo bang maging seller?",role_buyer:"Buyer lang",role_seller:"Gusto kong mag-sell",login_ok:"Matagumpay na nag-login!",reg_ok:"Welcome sa ShopBridge!",login_err:"Mali ang email o password.",reg_err:"Kumpletohin ang lahat ng field (password min. 6).",email_taken:"Ginagamit na ang email na ito.",logout:"Mag-logout",logout_ok:"Nag-logout ka na.",become_seller:"Maging Seller",p_imgs:"Mga Larawan",add_img:"Idagdag",img_hint:"1–6 na larawan. Ang una ang cover. Pwede ring mag-upload mula sa device.",p_video:"Video URL (opsyonal, .mp4)",p_name:"Pangalan ng Produkto *",p_cat:"Kategorya *",p_price:"Presyo (₱) *",p_old:"Dating presyo (₱)",p_stock:"Stock *",p_desc:"Deskripsyon *",save:"I-save",cancel:"Kanselahin",prod_saved:"Na-publish ang produkto!",prod_req:"Kumpletohin ang mga field na may * at magdagdag ng larawan.",edit:"I-edit",del:"Tanggalin",deleted:"Natanggal.",undo:"I-undo",detail:"Detalye ng Produkto",desc:"Deskripsyon",login_to_rev:"Mag-login para magsulat ng review.",guest:"Bisita",guest_role:"hindi naka-login",buyer:"Buyer",seller:"Seller",results:"produkto",prof_photo:"Photo URL",prof_phone:"Telepono",prof_bio:"Bio / Deskripsyon",save_profile:"I-save ang Profile",profile_saved:"Na-update ang profile!",login_cta:"Mag-login o Mag-register",comp_npc_t:"NPC Compliance",comp_npc:"Walang central database. Ang data ng customer ay locally processed at ipinapadala lang sa seller via secure channel (Messenger/Viber/SMS).",comp_bir_t:"BIR Receipt",comp_bir:"Bawat order ay may text-based receipt na may Serial Number, Date, Items, Total at Seller TIN placeholder.",comp_priv_t:"Zero-Knowledge Architecture",comp_priv:"Lahat ng data ay nasa iyong device lamang. Walang server, walang tracking, walang third-party access.",about_nat_t:"Native Stack para sa Pilipinas",about_nat:"Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T / Ninja Van / LBC. Address: Barangay + Purok + Landmark.",about_lang_t:"Multi-Language Support",about_lang:"Buyer UI sa Filipino/Taglish. Seller/Contract sa English. Regional support para sa Cebuano (Bisaya).",about_gov_t:"Governance & Privacy",about_gov:"Compliant sa Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture: ang data ng customer ay hindi lumalabas sa device hanggang i-send sa seller.",days:"araw ang nakalipas",hrs:"oras ang nakalipas",now:"ngayon lang",items:"items",status:"Status",pending:"pending",storage_full:"Puno ang storage ng device. Bawasan ang mga larawan."},
+en:{demo:"DEMO PRODUCTS — Example products for demonstration only",search_ph:"Search products...",sec_shop:"SHOP",sec_acc:"ACCOUNT",sec_sell:"SELLER",sec_more:"MORE",nav_store:"Store",nav_cats:"Categories",nav_deals:"Deals",nav_cart:"Cart",nav_orders:"Orders",nav_favs:"Favorites",nav_addr:"Address",nav_profile:"Profile",nav_my:"My Products",nav_add:"Add Product",nav_comp:"Compliance",nav_about:"About",store_t:"Store",store_s:"Browse products from local sellers",cats_t:"All Categories",cats_s:"Explore by category",deals_t:"🔥 Deals",deals_s:"Discounted products",cart_t:"Cart",cart_s:"Review your order",orders_t:"Orders",orders_s:"Your order history",favs_t:"❤️ Favorites",favs_s:"Products you saved",addr_t:"Address (Barangay Model)",addr_s:"Save your delivery address",my_t:"My Products",my_s:"Manage your listings",profile_t:"My Profile",profile_s:"Manage your information",comp_t:"Compliance (NPC & BIR)",comp_s:"Data Privacy Act 2012 (RA 10173) & BIR receipt",about_t:"About ShopBridge",about_s:"The thesis and vision of the platform",sort_new:"Newest",sort_pa:"Price: low→high",sort_pd:"Price: high→low",sort_rt:"Top rated",sort_sd:"Best selling",all:"All",fashion:"Fashion",food:"Food",accessories:"Accessories",home:"Home",electronics:"Electronics",add_cart:"Add to Cart",added:"Added to cart!",buy:"Buy Now",reviews:"Reviews",write_rev:"Write a review",your_rating:"Your rating",comment_ph:"Share your experience with this product...",submit_rev:"Submit Review",rev_thanks:"Thanks for your review!",no_rev:"No reviews yet. Be the first!",likes:"likes",sold:"sold",stock:"Stock",left:"left",low_stock:"Low stock!",oos:"Out of stock.",free_ship:"Free shipping",verified:"Verified",official:"Official Store",qty:"Qty",total:"Total",empty_cart:"Your cart is empty.",empty_orders:"No orders yet.",empty_favs:"No saved products yet.",empty_my:"No products yet. Add your first one!",empty_search:"No products found.",go_store:"Go to Store",channel:"Checkout Channel",payment:"Payment Method",gen_order:"Generate Order Message",copy_send:"Copy & Send",order_ok:"Order message generated!",copied:"Copied! Paste it in the seller's chat.",need_login:"Please login first to order.",need_addr:"Save your address first (Barangay required).",a_name:"Full Name *",a_phone:"Mobile Number *",a_region:"Region",a_city:"City / Municipality *",a_brgy:"Barangay (Required!) *",a_purok:"Purok / Street / Subdivision",a_land:"Landmark",save_addr:"Save Address",addr_saved:"Address saved!",addr_req:"Fill the fields marked *.",login:"Login",register:"Register",email:"Email",password:"Password",name:"Name",role_q:"Want to be a seller?",role_buyer:"Buyer only",role_seller:"I want to sell",login_ok:"Login successful!",reg_ok:"Welcome to ShopBridge!",login_err:"Wrong email or password.",reg_err:"Complete all fields (password min. 6).",email_taken:"This email is already in use.",logout:"Logout",logout_ok:"You are logged out.",become_seller:"Become a Seller",p_imgs:"Images",add_img:"Add",img_hint:"1–6 images. The first is the cover. You can also upload from your device.",p_video:"Video URL (optional, .mp4)",p_name:"Product Name *",p_cat:"Category *",p_price:"Price (₱) *",p_old:"Old price (₱)",p_stock:"Stock *",p_desc:"Description *",save:"Save",cancel:"Cancel",prod_saved:"Product published!",prod_req:"Complete the * fields and add at least one image.",edit:"Edit",del:"Delete",deleted:"Deleted.",undo:"Undo",detail:"Product Detail",desc:"Description",login_to_rev:"Login to write a review.",guest:"Guest",guest_role:"not logged in",buyer:"Buyer",seller:"Seller",results:"products",prof_photo:"Photo URL",prof_phone:"Phone",prof_bio:"Bio / Description",save_profile:"Save Profile",profile_saved:"Profile updated!",login_cta:"Login or Register",comp_npc_t:"NPC Compliance",comp_npc:"No central database. Customer data is processed locally and sent only to the seller via secure channel (Messenger/Viber/SMS).",comp_bir_t:"BIR Receipt",comp_bir:"Every order generates a text-based receipt with Serial Number, Date, Items, Total and Seller TIN placeholder.",comp_priv_t:"Zero-Knowledge Architecture",comp_priv:"All data stays on your device. No server, no tracking, no third-party access.",about_nat_t:"Native Stack for the Philippines",about_nat:"Checkout via Messenger/Viber/SMS. Payment: COD + GCash/Maya. Logistics: J&T / Ninja Van / LBC. Address: Barangay + Purok + Landmark.",about_lang_t:"Multi-Language Support",about_lang:"Buyer UI in Filipino/Taglish. Seller/Contract in English. Regional support for Cebuano (Bisaya).",about_gov_t:"Governance & Privacy",about_gov:"Compliant with Data Privacy Act 2012 (RA 10173). Zero-knowledge architecture: customer data never leaves the device until sent to the seller.",days:"days ago",hrs:"hours ago",now:"just now",items:"items",status:"Status",pending:"pending",storage_full:"Device storage is full. Remove some images."},
+ceb:{nav_store:"Tindahan",nav_cart:"Bakya",nav_orders:"Mga Order",nav_favs:"Paborito",nav_my:"Akong Produkto",nav_add:"Idugang",store_t:"Tindahan",store_s:"Tan-awa ang mga produkto gikan sa lokal nga mga seller",cart_t:"Bakya",cart_s:"I-review ang imong order",add_cart:"Idugang sa Cart",added:"Gidugang sa bakya!",buy:"Palita Karon",empty_cart:"Walay sulod ang bakya.",empty_search:"Walay nakitang produkto.",go_store:"Adto sa Tindahan",all:"Tanan",food:"Pagkaon",reviews:"Mga Review",no_rev:"Wala pay review. Ikaw ang una!",sold:"nabaligya",stock:"Stock",left:"nahibilin",oos:"Ubos na ang stock.",total:"Total",qty:"Daghan",gen_order:"Himoa ang Order Message",copy_send:"I-copy ug I-send",order_ok:"Nahimo na ang order message!",copied:"Na-copy na! I-paste sa chat sa seller.",save_addr:"I-save ang Address",addr_saved:"Na-save ang address!",login:"Login",register:"Mag-register",save:"I-save",cancel:"Kanselahon",del:"Papason",deleted:"Napapas.",undo:"I-undo",edit:"I-edit",guest:"Bisita",results:"produkto",free_ship:"Libreng shipping",low_stock:"Gamay na ang stock!"}
 };
 function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
 function peso(n){return "₱"+Number(n||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -494,54 +387,53 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function stars(n){n=Math.round(n||0);return "★".repeat(n)+"☆".repeat(5-n)}
 function ago(ts){var d=Date.now()-ts,dd=Math.floor(d/864e5),hh=Math.floor(d/36e5);if(dd>0)return dd+" "+t("days");if(hh>0)return hh+" "+t("hrs");return t("now")}
 function cat(){return DB.get("catalog",[])}
-function setCat(c){DB.set("catalog",c)}
+function setCat(c){return DB.set("catalog",c)}
 function revs(){return DB.get("reviews",{})}
 function setRevs(r){DB.set("reviews",r)}
+function prod(id){return cat().filter(function(x){return x.id===id})[0]}
 function ratingOf(p){var r=revs()[p.id];if(r&&r.length){var s=0;for(var i=0;i<r.length;i++)s+=r[i].rating;return{avg:s/r.length,n:r.length}}return{avg:p.rating||0,n:p.rc||0}}
 function toast(msg,type,action){var c=$("#toasts");if(!c)return;var el=document.createElement("div");el.className="toast "+(type||"");el.innerHTML="<span>"+esc(msg)+"</span>"+(action?'<button class="tbtn" data-act="'+action.act+'">'+esc(t(action.label))+"</button>":"");c.appendChild(el);setTimeout(function(){el.classList.add("out");setTimeout(function(){el.remove()},320)},action?6000:2600)}
-/* ---------- seed ---------- */
 function seed(){
-if(!DB.get("users",null)){DB.set("users",[{id:"demo_seller",name:"ShopBridge Demo Store",email:"demo@shopbridge.ph",pass:"demo123",role:"seller",photo:"",bio:"Opisyal na demo store ng ShopBridge.",phone:"+63 900 000 0000"}])}
-if(!DB.get("catalog",null)){setCat([
+if(!DB.get("users",null))DB.set("users",[{id:"demo_seller",name:"ShopBridge Demo Store",email:"demo@shopbridge.ph",pass:"demo123",role:"seller",photo:"",bio:"Opisyal na demo store ng ShopBridge.",phone:"+63 900 000 0000"}]);
+if(!DB.get("catalog",null))setCat([
 {id:1,name:"Barong Tagalog Premium",price:1500,old:2000,stock:10,cat:"fashion",em:"👔",sold:156,created:Date.now()-5*864e5,seller:"demo_seller",rating:4.8,rc:24,video:"",imgs:["https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800","https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600","https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600"],desc:"Traditional Filipino formal shirt made from piña fiber. Perfect for weddings and formal events. Hand-woven by local artisans.\n\n• Material: 100% piña fiber\n• Sizes: S–XL\n• Care: dry clean only\n• Origin: Philippines"},
 {id:2,name:"Dried Mangoes Cebu (500g)",price:250,old:300,stock:50,cat:"food",em:"🥭",sold:423,created:Date.now()-3*864e5,seller:"demo_seller",rating:4.9,rc:89,video:"",imgs:["https://images.unsplash.com/photo-1553279768-865429fa0078?w=800","https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=600"],desc:"Premium dried mangoes from Cebu. Sweet, chewy, naturally preserved.\n\n• 500g pack\n• No added sugar\n• Export quality\n• Shelf life: 12 months"},
 {id:3,name:"South Sea Pearl Earrings",price:450,old:0,stock:20,cat:"accessories",em:"💎",sold:78,created:Date.now()-7*864e5,seller:"demo_seller",rating:4.7,rc:31,video:"",imgs:["https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800","https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"],desc:"South Sea pearl earrings from Palawan. Elegant and timeless.\n\n• Pearl: 8–9mm\n• Metal: sterling silver\n• Origin: Palawan"},
 {id:4,name:"Banana Chips Crunchy (250g)",price:120,old:150,stock:100,cat:"food",em:"🍌",sold:289,created:Date.now()-2*864e5,seller:"demo_seller",rating:4.6,rc:52,video:"",imgs:["https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=800"],desc:"Crispy banana chips from Saba bananas. Lightly sweetened, perfectly fried.\n\n• 250g\n• No preservatives\n• Gluten-free"},
 {id:5,name:"Abaca Woven Bag",price:800,old:1000,stock:15,cat:"fashion",em:"👜",sold:45,created:Date.now()-10*864e5,seller:"demo_seller",rating:4.9,rc:18,video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",imgs:["https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"],desc:"Handwoven bag from abaca fiber. Eco-friendly and durable. Supports local weavers.\n\n• 100% abaca\n• 30×25×10 cm\n• Handmade in Bicol"},
-{id:6,name:"Capiz Shell Pendant Lamp",price:1200,old:1500,stock:8,cat:"home",em:"💡",sold:23,created:Date.now()-15*864e5,seller:"demo_seller",rating:4.8,rc:12,video:"",imgs:["https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800","https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"],desc:"Decorative lamp from capiz shells. Warm ambient glow, handcrafted by Filipino artisans.\n\n• Ø 40 cm\n• E27 socket (bulb not included)\n• Handcrafted in Capiz"}
-])}
-if(!DB.get("reviews",null)){setRevs({1:[{id:11,name:"Maria Santos",rating:5,text:"Ang ganda ng barong! Perfect for my wedding. Sulit na sulit!",date:Date.now()-2*864e5,likes:12},{id:12,name:"Jose Reyes",rating:5,text:"High quality piña fiber. Fast shipping from Manila.",date:Date.now()-864e5,likes:8},{id:13,name:"Ana Cruz",rating:4,text:"Maganda pero medyo malaki ang size. Order one size smaller.",date:Date.now()-3*864e5,likes:5}],2:[{id:21,name:"Pedro Lim",rating:5,text:"Best dried mangoes! Authentic Cebu taste.",date:Date.now()-864e5,likes:24}],6:[{id:61,name:"Liza Mendoza",rating:5,text:"Ang ganda ng ilaw sa sala namin. Handcrafted quality!",date:Date.now()-4*864e5,likes:9}]})}
+{id:6,name:"Capiz Shell Pendant Lamp",price:1200,old:1500,stock:8,cat:"home",em:"💡",sold:23,created:Date.now()-15*864e5,seller:"demo_seller",rating:4.8,rc:12,video:"",imgs:["https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800","https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"],desc:"Decorative lamp from capiz shells. Warm ambient glow, handcrafted by Filipino artisans.\n\n• Ø 40 cm\n• E27 socket (bulb not included)\n• Handcrafted in Capiz"}]);
+if(!DB.get("reviews",null))setRevs({1:[{id:11,name:"Maria Santos",rating:5,text:"Ang ganda ng barong! Perfect for my wedding. Sulit na sulit!",date:Date.now()-2*864e5,likes:12},{id:12,name:"Jose Reyes",rating:5,text:"High quality piña fiber. Fast shipping from Manila.",date:Date.now()-864e5,likes:8},{id:13,name:"Ana Cruz",rating:4,text:"Maganda pero medyo malaki ang size. Order one size smaller.",date:Date.now()-3*864e5,likes:5}],2:[{id:21,name:"Pedro Lim",rating:5,text:"Best dried mangoes! Authentic Cebu taste.",date:Date.now()-864e5,likes:24}],6:[{id:61,name:"Liza Mendoza",rating:5,text:"Ang ganda ng ilaw sa sala namin. Handcrafted quality!",date:Date.now()-4*864e5,likes:9}]});
 }
-/* ---------- render ---------- */
 function imgBox(p,cls){return '<div class="'+cls+'"><span class="em">'+(p.em||"📦")+'</span><img src="'+esc(p.imgs&&p.imgs[0]||"")+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove()"></div>'}
 function card(p,i){var r=ratingOf(p);var off=p.old&&p.old>p.price?'<span class="off">-'+Math.round((1-p.price/p.old)*100)+"%</span>":"";var fav=S.favs.indexOf(p.id)>=0;
 return '<article class="pcard" data-act="open" data-id="'+p.id+'" style="animation-delay:'+Math.min(i*45,360)+'ms">'+imgBox(p,"pimg")+off+'<button class="heart" data-act="fav" data-id="'+p.id+'" aria-label="favorite">'+(fav?"❤️":"🤍")+'</button><div class="pinfo"><div class="pname">'+esc(p.name)+'</div><div class="pprice">'+peso(p.price)+(p.old&&p.old>p.price?'<span class="pold">'+peso(p.old)+"</span>":"")+'</div><div class="prate">'+stars(r.avg)+' <span>'+r.avg.toFixed(1)+" ("+r.n+')</span></div><div class="pmeta">'+t("free_ship")+" · "+(p.sold||0)+" "+t("sold")+'</div><button class="addb" data-act="add" data-id="'+p.id+'">'+t("add_cart")+"</button></div></article>"}
 function filtered(){var c=cat();if(S.cat!=="all")c=c.filter(function(p){return p.cat===S.cat});if(S.q){var q=S.q.toLowerCase();c=c.filter(function(p){return (p.name+" "+(p.desc||"")).toLowerCase().indexOf(q)>=0})}
 var s=S.sort;c=c.slice();if(s==="pa")c.sort(function(a,b){return a.price-b.price});else if(s==="pd")c.sort(function(a,b){return b.price-a.price});else if(s==="rt")c.sort(function(a,b){return ratingOf(b).avg-ratingOf(a).avg});else if(s==="sd")c.sort(function(a,b){return (b.sold||0)-(a.sold||0)});else c.sort(function(a,b){return (b.created||0)-(a.created||0)});return c}
+function emptyBox(icon,key,cta){return '<div class="empty" style="grid-column:1/-1"><i>'+icon+'</i><p>'+esc(t(key))+"</p>"+(cta?'<button class="btn p" data-act="nav" data-page="store">'+esc(t("go_store"))+"</button>":"")+"</div>"}
 function renderStore(){var pills=$("#pills");if(!pills)return;var cats=["all","fashion","food","accessories","home","electronics"];
 pills.innerHTML=cats.map(function(c){return '<button class="pill'+(S.cat===c?" on":"")+'" data-act="cat" data-cat="'+c+'">'+esc(t(c==="all"?"all":c))+"</button>"}).join("");
 var list=filtered();$("#rcount").textContent=list.length+" "+t("results");
-$("#grid").innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1"><i>🔍</i><p>'+esc(t("empty_search"))+"</p></div>"}
+$("#grid").innerHTML=list.length?list.map(card).join(""):emptyBox("🔍","empty_search",false)}
 function renderCats(){var g=$("#catgrid");if(!g)return;var c=cat();var icons={fashion:"👔",food:"🥭",accessories:"💎",home:"💡",electronics:"📱"};
 g.innerHTML=["fashion","food","accessories","home","electronics"].map(function(k){var n=c.filter(function(p){return p.cat===k}).length;return '<div class="card catTile" data-act="catgo" data-cat="'+k+'"><i>'+icons[k]+"</i><b>"+esc(t(k))+"</b><span>"+n+" "+t("results")+"</span></div>"}).join("")}
-function renderDeals(){var g=$("#dealgrid");if(!g)return;var c=cat().filter(function(p){return p.old&&p.old>p.price});g.innerHTML=c.length?c.map(card).join(""):'<div class="empty" style="grid-column:1/-1"><i>🔥</i><p>'+esc(t("empty_search"))+"</p></div>"}
-function renderFavs(){var g=$("#favgrid");if(!g)return;var c=cat().filter(function(p){return S.favs.indexOf(p.id)>=0});g.innerHTML=c.length?c.map(card).join(""):'<div class="empty" style="grid-column:1/-1"><i>❤️</i><p>'+esc(t("empty_favs"))+"</p></div>"}
+function renderDeals(){var g=$("#dealgrid");if(!g)return;var c=cat().filter(function(p){return p.old&&p.old>p.price});g.innerHTML=c.length?c.map(card).join(""):emptyBox("🔥","empty_search",false)}
+function renderFavs(){var g=$("#favgrid");if(!g)return;var c=cat().filter(function(p){return S.favs.indexOf(p.id)>=0});g.innerHTML=c.length?c.map(card).join(""):emptyBox("❤️","empty_favs",true)}
 function cartTotal(){return S.cart.reduce(function(s,i){return s+i.price*i.qty},0)}
 function renderCart(){var box=$("#cartlist");if(!box)return;var co=$("#checkout");
-if(!S.cart.length){box.innerHTML='<div class="empty"><i>🛒</i><p>'+esc(t("empty_cart"))+"</p></div>";$("#ctotal").textContent=peso(0);if(co)co.style.display="none";return}
+if(!S.cart.length){box.innerHTML=emptyBox("🛒","empty_cart",true);$("#ctotal").textContent=peso(0);if(co)co.style.display="none";return}
 if(co)co.style.display="";
 box.innerHTML=S.cart.map(function(i){return '<div class="citem">'+imgBox(i,"cimg")+'<div class="cinfo"><div class="cname">'+esc(i.name)+'</div><div class="cprice">'+peso(i.price*i.qty)+'</div><div class="cq"><button data-act="cq" data-id="'+i.id+'" data-d="-1">−</button><span>'+i.qty+'</span><button data-act="cq" data-id="'+i.id+'" data-d="1">+</button></div><button class="crm" data-act="crm" data-id="'+i.id+'">'+esc(t("del"))+"</button></div></div>"}).join("");
 $("#ctotal").textContent=peso(cartTotal())}
-function renderOrders(){var box=$("#orderlist");if(!box)return;if(!S.orders.length){box.innerHTML='<div class="empty"><i>📦</i><p>'+esc(t("empty_orders"))+"</p></div>";return}
+function renderOrders(){var box=$("#orderlist");if(!box)return;if(!S.orders.length){box.innerHTML=emptyBox("📦","empty_orders",true);return}
 box.innerHTML=S.orders.map(function(o){return '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:13px">#'+esc(o.id)+'</b><span style="font-size:10.5px;color:var(--tx3)">'+new Date(o.date).toLocaleDateString("en-PH")+'</span></div><div style="font-size:11.5px;color:var(--tx2);margin:6px 0">'+o.items.length+" "+t("items")+" · "+esc(o.ch.toUpperCase())+" · "+esc(o.pay.toUpperCase())+'</div><div style="font-size:18px;font-weight:900;color:var(--ok)">'+peso(o.total)+'</div><div style="font-size:10.5px;color:var(--tx3);margin-top:5px">'+t("status")+": "+esc(t("pending"))+"</div></div>"}).join("")}
 function renderMy(){var box=$("#mylist");if(!box)return;
 if(!S.user){box.innerHTML='<div class="ibox warn"><div class="ibt">🔐</div><p class="ibx">'+esc(t("need_login"))+'</p></div><button class="btn p w" data-act="user">'+esc(t("login_cta"))+"</button>";return}
 if(S.user.role!=="seller"){box.innerHTML='<div class="ibox warn"><div class="ibt">🏪</div><p class="ibx">'+esc(t("role_q"))+'</p></div><button class="btn p w" data-act="become">'+esc(t("become_seller"))+"</button>";return}
 var mine=cat().filter(function(p){return p.seller===S.user.id});
-if(!mine.length){box.innerHTML='<div class="empty"><i>📋</i><p>'+esc(t("empty_my"))+"</p></div>";return}
+if(!mine.length){box.innerHTML=emptyBox("📋","empty_my",false)+'<button class="btn p w" data-act="newprod">➕ '+esc(t("nav_add"))+"</button>";return}
 box.innerHTML=mine.map(function(p){return '<div class="card myrow">'+imgBox(p,"myimg")+'<div class="myinfo"><div class="myname">'+esc(p.name)+'</div><div class="myprice">'+peso(p.price)+'</div><div class="mymeta">'+t("stock")+": "+p.stock+" · "+(p.sold||0)+" "+t("sold")+'</div></div><div class="myacts"><button class="btn s sm" data-act="edit" data-id="'+p.id+'">'+esc(t("edit"))+'</button><button class="btn d sm" data-act="del" data-id="'+p.id+'">'+esc(t("del"))+"</button></div></div>"}).join("")}
 function renderProfile(){var box=$("#profbody");if(!box)return;
-if(!S.user){box.innerHTML='<div class="empty"><i>👤</i><p>'+esc(t("guest"))+" · "+esc(t("guest_role"))+'</p></div><button class="btn p w" data-act="user">'+esc(t("login_cta"))+"</button>";return}
+if(!S.user){box.innerHTML=emptyBox("👤","guest",false)+'<button class="btn p w" data-act="user">'+esc(t("login_cta"))+"</button>";return}
 var u=S.user;
 box.innerHTML='<div class="profhead"><div class="avatar profav">'+(u.photo?'<img src="'+esc(u.photo)+'" onerror="this.remove()">':esc(u.name.charAt(0).toUpperCase()))+'</div><div style="min-width:0"><div class="profname">'+esc(u.name)+'</div><div class="profmail">'+esc(u.email)+'</div><span class="rolechip">'+esc(t(u.role==="seller"?"seller":"buyer"))+'</span></div></div><div class="card"><div class="fg"><label class="fl">'+esc(t("prof_photo"))+'</label><input class="fi" id="pfPhoto" value="'+esc(u.photo||"")+'" placeholder="https://..."></div><div class="fg"><label class="fl">'+esc(t("prof_phone"))+'</label><input class="fi" id="pfPhone" value="'+esc(u.phone||"")+'" placeholder="+63..."></div><div class="fg"><label class="fl">'+esc(t("prof_bio"))+'</label><textarea class="fi" id="pfBio">'+esc(u.bio||"")+'</textarea></div><button class="btn p w" data-act="saveprof">'+esc(t("save_profile"))+'</button></div>'+(u.role!=="seller"?'<button class="btn s w" data-act="become" style="margin-bottom:10px">'+esc(t("become_seller"))+"</button>":"")+'<button class="btn d w" data-act="logout">'+esc(t("logout"))+"</button>"}
 function render(){var pg=S.page;$$(".page").forEach(function(p){p.classList.toggle("on",p.id==="pg-"+pg)});
@@ -557,38 +449,36 @@ function openMenu(){$("#drawer").classList.add("on");$("#scrim").classList.add("
 function closeMenu(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");$("#menu").classList.remove("on")}
 function openModal(id){var m=$(id);if(m){m.classList.add("on");document.body.style.overflow="hidden"}}
 function closeModals(){$$(".modal").forEach(function(m){m.classList.remove("on")});document.body.style.overflow=""}
-/* ---------- detail ---------- */
-function openDetail(id){var p=cat().filter(function(x){return x.id===id})[0];if(!p)return;S.dpid=id;S.dqty=1;S.rating=0;
+function openDetail(id){var p=prod(id);if(!p)return;S.dpid=id;S.dqty=1;S.rating=0;
 var rv=revs()[id]||[];var r=ratingOf(p);var users=DB.get("users",[]);var sell=users.filter(function(u){return u.id===p.seller})[0]||{name:"ShopBridge Demo Store",photo:""};
 var dist=[5,4,3,2,1].map(function(n){return rv.filter(function(x){return x.rating===n}).length});var mx=Math.max.apply(null,dist.concat([1]));
-var html='<div class="det"><div><div class="gal"><div class="gmain" id="gmain"><span class="em">'+(p.em||"📦")+'</span><img id="gimg" src="'+esc(p.imgs[0]||"")+'" alt="'+esc(p.name)+'" onerror="this.remove()"></div>'+(p.video?'<video class="gvid" controls preload="metadata" src="'+esc(p.video)+'"></video>':"")+'<div class="thumbs">'+p.imgs.map(function(im,i){return '<button class="th'+(i===0?" on":"")+'" data-act="th" data-i="'+i+'"><img src="'+esc(im)+'" onerror="this.parentNode.style.display=\'none\'"></button>'}).join("")+"</div></div>"+
-'<div class="revhead"><div class="revtitle">'+esc(t("reviews"))+" ("+rv.length+')</div></div><div class="revsum"><div class="revavg"><div class="revnum">'+r.avg.toFixed(1)+'</div><div class="revst">'+stars(r.avg)+'</div><div class="revcnt">'+r.n+" "+esc(t("reviews"))+'</div></div><div class="bars">'+[5,4,3,2,1].map(function(n,i){return '<div class="brow"><span>'+n+'★</span><div class="btrack"><div class="bfill" style="width:'+Math.round(dist[i]/mx*100)+'%"></div></div><span>'+dist[i]+"</span></div>"}).join("")+"</div></div>"+
-'<div id="revlist">'+(rv.length?rv.map(function(x){var lk=S.liked.indexOf(id+":"+x.id)>=0;return '<div class="rev"><div class="revtop"><div class="avatar revav">'+esc(x.name.charAt(0).toUpperCase())+'</div><div class="revname">'+esc(x.name)+'</div><div class="revdate">'+ago(x.date)+'</div></div><div class="revst">'+stars(x.rating)+'</div><div class="revtxt">'+esc(x.text)+'</div><div class="revact"><button class="likeb'+(lk?" on":"")+'" data-act="like" data-rid="'+x.id+'">👍 '+(x.likes||0)+" "+esc(t("likes"))+"</button></div></div>"}).join(""):'<div class="empty" style="padding:18px"><p>'+esc(t("no_rev"))+"</p></div>")+"</div>"+
-(S.user?'<div class="revform"><div class="revtitle" style="font-size:13.5px">'+esc(t("write_rev"))+'</div><div class="fl" style="margin-top:8px">'+esc(t("your_rating"))+'</div><div class="starin" id="starin">'+[1,2,3,4,5].map(function(n){return '<span data-act="star" data-n="'+n+'">★</span>'}).join("")+'</div><textarea class="fi" id="revtxt" placeholder="'+esc(t("comment_ph"))+'"></textarea><button class="btn p w" style="margin-top:9px" data-act="submitrev">'+esc(t("submit_rev"))+"</button></div>":'<div class="ibox info" style="margin-top:12px"><p class="ibx">'+esc(t("login_to_rev"))+"</p></div>")+
-"</div><div><h2 class='dtitle'>"+esc(p.name)+'</h2><div class="drate"><span class="st">'+stars(r.avg)+"</span><span>"+r.avg.toFixed(1)+"</span><span style='color:var(--tx3)'>("+r.n+" "+esc(t("reviews"))+")</span><span style='color:var(--tx3)'>· "+(p.sold||0)+" "+esc(t("sold"))+"</span></div>"+
+var html='<div class="det"><div><div class="gal"><div class="gmain" id="gmain"><span class="em">'+(p.em||"📦")+'</span><img id="gimg" src="'+esc(p.imgs[0]||"")+'" alt="'+esc(p.name)+'" onerror="this.remove()"></div>'+(p.video?'<video class="gvid" controls preload="metadata" src="'+esc(p.video)+'"></video>':"")+'<div class="thumbs">'+p.imgs.map(function(im,i){return '<button class="th'+(i===0?" on":"")+'" data-act="th" data-i="'+i+'"><img src="'+esc(im)+'" onerror="this.parentNode.style.display=\'none\'"></button>'}).join("")+"</div></div></div>"+
+"<div><h2 class='dtitle'>"+esc(p.name)+'</h2><div class="drate"><span class="st">'+stars(r.avg)+"</span><span>"+r.avg.toFixed(1)+"</span><span style='color:var(--tx3)'>("+r.n+" "+esc(t("reviews"))+")</span><span style='color:var(--tx3)'>· "+(p.sold||0)+" "+esc(t("sold"))+"</span></div>"+
 '<div class="dprice">'+peso(p.price)+(p.old&&p.old>p.price?'<span class="dold">'+peso(p.old)+"</span>":"")+"</div>"+
 '<div class="sellcard"><div class="avatar">'+(sell.photo?'<img src="'+esc(sell.photo)+'" onerror="this.remove()">':esc(sell.name.charAt(0).toUpperCase()))+'</div><div style="min-width:0"><div class="sellname">'+esc(sell.name)+'</div><div class="sellver">✓ '+esc(t("verified"))+" · "+esc(t("official"))+"</div></div></div>"+
 '<div class="fl">'+esc(t("desc"))+'</div><div class="ddesc">'+esc(p.desc||"")+"</div>"+
-'<div class="dstock'+(p.stock<10?" low":"")+'">'+t("stock")+": "+p.stock+" "+t("left")+(p.stock<10?" · ⚠️ "+t("low_stock"):"")+"</div>"+
+'<div class="dstock'+(p.stock<10?" low":"")+'">'+t("stock")+": "+p.stock+" "+t("left")+(p.stock<=0?" · "+t("oos"):p.stock<10?" · ⚠️ "+t("low_stock"):"")+"</div>"+
 '<div class="qtyrow"><span class="ql">'+esc(t("qty"))+':</span><div class="qbox"><button class="qb" data-act="dq" data-d="-1">−</button><span class="qv" id="dqty">1</span><button class="qb" data-act="dq" data-d="1">+</button></div></div>'+
-'<div class="row"><button class="btn p" style="flex:1" data-act="dadd">'+esc(t("add_cart"))+'</button><button class="btn g" style="flex:1" data-act="dbuy">'+esc(t("buy"))+'</button><button class="btn s" data-act="fav" data-id="'+p.id+'">'+(S.favs.indexOf(p.id)>=0?"❤️":"🤍")+"</button></div></div></div>";
+'<div class="row"><button class="btn p" style="flex:1" data-act="dadd">'+esc(t("add_cart"))+'</button><button class="btn g" style="flex:1" data-act="dbuy">'+esc(t("buy"))+'</button><button class="btn s" data-act="fav" data-id="'+p.id+'">'+(S.favs.indexOf(p.id)>=0?"❤️":"🤍")+"</button></div></div></div>"+
+'<div class="revwrap"><div class="revhead"><div class="revtitle">'+esc(t("reviews"))+" ("+rv.length+')</div></div><div class="revsum"><div class="revavg"><div class="revnum">'+r.avg.toFixed(1)+'</div><div class="revst">'+stars(r.avg)+'</div><div class="revcnt">'+r.n+" "+esc(t("reviews"))+'</div></div><div class="bars">'+[5,4,3,2,1].map(function(n,i){return '<div class="brow"><span>'+n+'★</span><div class="btrack"><div class="bfill" style="width:'+Math.round(dist[i]/mx*100)+'%"></div></div><span>'+dist[i]+"</span></div>"}).join("")+"</div></div>"+
+'<div id="revlist">'+(rv.length?rv.map(function(x){var lk=S.liked.indexOf(id+":"+x.id)>=0;return '<div class="rev"><div class="revtop"><div class="avatar revav">'+esc(x.name.charAt(0).toUpperCase())+'</div><div class="revname">'+esc(x.name)+'</div><div class="revdate">'+ago(x.date)+'</div></div><div class="revst">'+stars(x.rating)+'</div><div class="revtxt">'+esc(x.text)+'</div><div class="revact"><button class="likeb'+(lk?" on":"")+'" data-act="like" data-rid="'+x.id+'">👍 '+(x.likes||0)+" "+esc(t("likes"))+"</button></div></div>"}).join(""):'<div class="empty" style="padding:18px"><p>'+esc(t("no_rev"))+"</p></div>")+"</div>"+
+(S.user?'<div class="revform"><div class="revtitle" style="font-size:13.5px">'+esc(t("write_rev"))+'</div><div class="fl" style="margin-top:8px">'+esc(t("your_rating"))+'</div><div class="starin" id="starin">'+[1,2,3,4,5].map(function(n){return '<span data-act="star" data-n="'+n+'">★</span>'}).join("")+'</div><textarea class="fi" id="revtxt" placeholder="'+esc(t("comment_ph"))+'"></textarea><button class="btn p w" style="margin-top:9px" data-act="submitrev">'+esc(t("submit_rev"))+"</button></div>":'<div class="ibox info" style="margin-top:12px"><p class="ibx">'+esc(t("login_to_rev"))+"</p></div>")+"</div>";
 $("#detailBody").innerHTML=html;openModal("#m-detail")}
-/* ---------- cart ops ---------- */
-function addCart(id,qty,silent){var p=cat().filter(function(x){return x.id===id})[0];if(!p)return;qty=qty||1;var e=S.cart.filter(function(i){return i.id===id})[0];if(e)e.qty=Math.min(e.qty+qty,p.stock||99);else S.cart.push({id:p.id,name:p.name,price:p.price,imgs:p.imgs,em:p.em,qty:Math.min(qty,p.stock||99)});DB.set("cart",S.cart);badge();if(!silent)toast(t("added"))}
+function addCart(id,qty,silent){var p=prod(id);if(!p)return;if((p.stock||0)<=0){toast(t("oos"),"warn");return}qty=qty||1;var e=S.cart.filter(function(i){return i.id===id})[0];if(e)e.qty=Math.min(e.qty+qty,p.stock);else S.cart.push({id:p.id,name:p.name,price:p.price,imgs:p.imgs,em:p.em,qty:Math.min(qty,p.stock)});DB.set("cart",S.cart);badge();if(!silent)toast(t("added"))}
 function toggleFav(id){var i=S.favs.indexOf(id);if(i>=0)S.favs.splice(i,1);else S.favs.push(id);DB.set("favs",S.favs);render()}
-/* ---------- form ---------- */
 function openForm(id){S.editId=id||null;S.imgs=[];$("#formErr").classList.remove("on");
-if(id){var p=cat().filter(function(x){return x.id===id})[0];if(p){S.imgs=p.imgs.slice();$("#fName").value=p.name;$("#fCat").value=p.cat;$("#fPrice").value=p.price;$("#fOld").value=p.old||"";$("#fStock").value=p.stock;$("#fDesc").value=p.desc||"";$("#fVideo").value=p.video||""}}
+if(id){var p=prod(id);if(p){S.imgs=p.imgs.slice();$("#fName").value=p.name;$("#fCat").value=p.cat;$("#fPrice").value=p.price;$("#fOld").value=p.old||"";$("#fStock").value=p.stock;$("#fDesc").value=p.desc||"";$("#fVideo").value=p.video||""}}
 else{$("#fName").value="";$("#fPrice").value="";$("#fOld").value="";$("#fStock").value="";$("#fDesc").value="";$("#fVideo").value=""}
 $("#formTitle").textContent=id?t("edit"):t("nav_add");imgGrid();openModal("#m-form")}
 function imgGrid(){var g=$("#imggrid");if(!g)return;g.innerHTML=S.imgs.map(function(u,i){return '<div class="iboximg has"><img src="'+esc(u)+'" onerror="this.remove()"><button class="rm" data-act="rmimg" data-i="'+i+'">✕</button></div>'}).join("")+(S.imgs.length<6?'<div class="iboximg">＋</div>':"")}
+function fileToImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var max=520,w=im.width,h=im.height,s=Math.min(1,max/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext("2d").drawImage(im,0,0,c.width,c.height);try{cb(c.toDataURL("image/jpeg",0.72))}catch(e){cb(null)}};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(file)}
 function saveProd(){var name=$("#fName").value.trim(),catv=$("#fCat").value,price=parseFloat($("#fPrice").value),old=parseFloat($("#fOld").value)||0,stock=parseInt($("#fStock").value,10),desc=$("#fDesc").value.trim(),video=$("#fVideo").value.trim();var err=$("#formErr");
 if(!name||isNaN(price)||price<=0||isNaN(stock)||stock<0||!desc||!S.imgs.length){err.textContent=t("prod_req");err.classList.add("on");return}
 var c=cat();
 if(S.editId){var p=c.filter(function(x){return x.id===S.editId})[0];if(p){p.name=name;p.cat=catv;p.price=price;p.old=old;p.stock=stock;p.desc=desc;p.video=video;p.imgs=S.imgs.slice()}}
 else{c.push({id:Date.now(),name:name,cat:catv,price:price,old:old,stock:stock,desc:desc,video:video,imgs:S.imgs.slice(),em:"📦",sold:0,created:Date.now(),seller:S.user.id,rating:0,rc:0})}
-setCat(c);closeModals();toast(t("prod_saved"));nav("my")}
-/* ---------- checkout ---------- */
+if(!setCat(c)){err.textContent=t("storage_full");err.classList.add("on");return}
+closeModals();toast(t("prod_saved"));nav("my")}
 function genOrder(){if(!S.cart.length){toast(t("empty_cart"),"warn");return}
 if(!S.user){toast(t("need_login"),"bad");openModal("#m-auth");return}
 var a=S.addr;if(!a.name||!a.brgy||!a.city||!a.phone){toast(t("need_addr"),"bad");nav("addr");return}
@@ -596,6 +486,7 @@ var pay=$("#pay").value,total=cartTotal(),serial="SB-"+Date.now().toString(36).t
 var msg="🛍️ NEW ORDER\nSerial: "+serial+"\nDate: "+date+"\n\nITEMS:\n";
 S.cart.forEach(function(i){msg+="• "+i.qty+"x "+i.name+" — "+peso(i.price*i.qty)+"\n"});
 msg+="\nTOTAL: "+peso(total)+"\nPAYMENT: "+pay.toUpperCase()+"\nCHANNEL: "+S.ch.toUpperCase()+"\n\nDELIVERY ADDRESS:\n"+a.name+"\n"+a.phone+"\n"+a.brgy+(a.purok?", "+a.purok:"")+"\n"+a.city+(a.region?", "+a.region:"")+"\nLandmark: "+(a.land||"—")+"\n\n[ShopBridge]";
+var c=cat();S.cart.forEach(function(i){var p=c.filter(function(x){return x.id===i.id})[0];if(p){p.stock=Math.max(0,p.stock-i.qty);p.sold=(p.sold||0)+i.qty}});setCat(c);
 S.orders.unshift({id:serial,date:Date.now(),items:S.cart.slice(),total:total,pay:pay,ch:S.ch});DB.set("orders",S.orders);
 S.cart=[];DB.set("cart",S.cart);badge();S.lastMsg=msg;
 $("#oprev").textContent=msg;$("#oprev").style.display="block";$("#copybtn").style.display="flex";
@@ -603,10 +494,8 @@ renderCart();toast(t("order_ok"))}
 function copyOrder(){var msg=S.lastMsg;if(!msg)return;
 function done(){toast(t("copied"));try{if(S.ch==="sms")window.open("sms:?body="+encodeURIComponent(msg));else if(S.ch==="viber")window.open("viber://chat");else window.open("https://m.me/","_blank")}catch(e){}}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(msg).then(done,done)}else{var ta=document.createElement("textarea");ta.value=msg;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}}
-/* ---------- i18n / theme ---------- */
 function applyI18n(){document.documentElement.lang=S.lang;$$("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});$$("[data-ph]").forEach(function(el){el.placeholder=t(el.dataset.ph)});$("#lang").value=S.lang;$("#sort").value=S.sort;render()}
-function applyTheme(){document.documentElement.setAttribute("data-theme",S.theme);$("#theme").textContent=S.theme==="dark"?"☀️":""}
-/* ---------- events ---------- */
+function applyTheme(){document.documentElement.setAttribute("data-theme",S.theme);$("#theme").textContent=S.theme==="dark"?"☀️":"🌙"}
 document.addEventListener("click",function(e){
 var m=e.target.closest(".modal");if(m&&e.target===m){closeModals();return}
 var el=e.target.closest("[data-act]");if(!el)return;var act=el.dataset.act,id=+el.dataset.id||el.dataset.id;
@@ -622,14 +511,14 @@ else if(act==="catgo"){S.cat=el.dataset.cat;nav("store")}
 else if(act==="open")openDetail(+id);
 else if(act==="add"){e.stopPropagation();addCart(+id)}
 else if(act==="fav"){e.stopPropagation();toggleFav(+id)}
-else if(act==="th"){var p=cat().filter(function(x){return x.id===S.dpid})[0];if(p){var im=$("#gimg");if(im){im.src=p.imgs[+el.dataset.i];im.style.display=""}else{$("#gmain").insertAdjacentHTML("beforeend",'<img id="gimg" src="'+esc(p.imgs[+el.dataset.i])+'" onerror="this.remove()">')}$$(".th").forEach(function(x,i){x.classList.toggle("on",i===+el.dataset.i)})}}
-else if(act==="dq"){var p2=cat().filter(function(x){return x.id===S.dpid})[0];var mx=p2?p2.stock:99;S.dqty=Math.max(1,Math.min(mx,S.dqty+ +el.dataset.d));$("#dqty").textContent=S.dqty}
+else if(act==="th"){var p=prod(S.dpid);if(p){var im=$("#gimg");if(im){im.src=p.imgs[+el.dataset.i];im.style.display=""}else{$("#gmain").insertAdjacentHTML("beforeend",'<img id="gimg" src="'+esc(p.imgs[+el.dataset.i])+'" onerror="this.remove()">')}$$(".th").forEach(function(x,i){x.classList.toggle("on",i===+el.dataset.i)})}}
+else if(act==="dq"){var p2=prod(S.dpid);var mx=p2?p2.stock:99;S.dqty=Math.max(1,Math.min(mx,S.dqty+ +el.dataset.d));$("#dqty").textContent=S.dqty}
 else if(act==="dadd"){addCart(S.dpid,S.dqty);closeModals()}
 else if(act==="dbuy"){addCart(S.dpid,S.dqty,true);closeModals();nav("cart")}
 else if(act==="star"){S.rating=+el.dataset.n;$$("#starin span").forEach(function(s,i){s.classList.toggle("on",i<S.rating)})}
 else if(act==="like"){var rid=+el.dataset.rid,all=revs(),arr=all[S.dpid]||[];var rv=arr.filter(function(x){return x.id===rid})[0];if(rv){var key=S.dpid+":"+rid,li=S.liked.indexOf(key);if(li>=0){S.liked.splice(li,1);rv.likes=Math.max(0,(rv.likes||0)-1)}else{S.liked.push(key);rv.likes=(rv.likes||0)+1}DB.set("liked",S.liked);setRevs(all);openDetail(S.dpid)}}
 else if(act==="submitrev"){var txt=$("#revtxt").value.trim();if(!S.rating){toast(t("your_rating"),"warn");return}if(!txt){toast(t("comment_ph"),"warn");return}var all2=revs();if(!all2[S.dpid])all2[S.dpid]=[];all2[S.dpid].unshift({id:Date.now(),name:S.user.name,rating:S.rating,text:txt,date:Date.now(),likes:0});setRevs(all2);toast(t("rev_thanks"));openDetail(S.dpid)}
-else if(act==="cq"){var it=S.cart.filter(function(x){return x.id===+id})[0];if(it){it.qty+=+el.dataset.d;if(it.qty<=0)S.cart=S.cart.filter(function(x){return x.id!==+id});DB.set("cart",S.cart);badge();renderCart()}}
+else if(act==="cq"){var it=S.cart.filter(function(x){return x.id===+id})[0];if(it){var d=+el.dataset.d;if(d>0){var pp=prod(+id);it.qty=Math.min(it.qty+d,pp?pp.stock:99)}else it.qty+=d;if(it.qty<=0)S.cart=S.cart.filter(function(x){return x.id!==+id});DB.set("cart",S.cart);badge();renderCart()}}
 else if(act==="crm"){var idx=S.cart.findIndex(function(x){return x.id===+id});if(idx>=0){S.undo={kind:"cart",item:S.cart[idx],idx:idx};S.cart.splice(idx,1);DB.set("cart",S.cart);badge();renderCart();toast(t("deleted"),"warn",{act:"undo",label:"undo"})}}
 else if(act==="undo"){if(S.undo){if(S.undo.kind==="cart"){S.cart.splice(Math.min(S.undo.idx,S.cart.length),0,S.undo.item);DB.set("cart",S.cart);badge();renderCart()}else if(S.undo.kind==="prod"){var c=cat();c.splice(Math.min(S.undo.idx,c.length),0,S.undo.item);setCat(c);renderMy()}S.undo=null;toast("✓")}}
 else if(act==="ch"){S.ch=el.dataset.ch;$$(".ch").forEach(function(x){x.classList.toggle("on",x===el)})}
@@ -640,6 +529,7 @@ else if(act==="newprod"){if(!S.user){toast(t("need_login"),"bad");openModal("#m-
 else if(act==="edit")openForm(+id);
 else if(act==="del"){var c2=cat(),ix=c2.findIndex(function(x){return x.id===+id});if(ix>=0){S.undo={kind:"prod",item:c2[ix],idx:ix};c2.splice(ix,1);setCat(c2);renderMy();toast(t("deleted"),"warn",{act:"undo",label:"undo"})}}
 else if(act==="addimg"){var u=$("#imgUrl").value.trim();if(!u){toast("https://...","warn");return}if(S.imgs.length<6)S.imgs.push(u);$("#imgUrl").value="";imgGrid()}
+else if(act==="pickimg"){$("#imgFile").click()}
 else if(act==="rmimg"){S.imgs.splice(+el.dataset.i,1);imgGrid()}
 else if(act==="saveprod")saveProd();
 else if(act==="authtab"){S.authTab=el.dataset.tab;$$("[data-act=authtab]").forEach(function(x){x.classList.toggle("on",x===el)});$("#authLogin").style.display=S.authTab==="login"?"":"none";$("#authReg").style.display=S.authTab==="reg"?"":"none";$("#authTitle").textContent=t(S.authTab==="login"?"login":"register");$("#authBtn").textContent=t(S.authTab==="login"?"login":"register");$("#authErr").classList.remove("on")}
@@ -652,10 +542,10 @@ else if(act==="saveprof"){if(!S.user)return;S.user.photo=$("#pfPhoto").value.tri
 });
 document.addEventListener("change",function(e){var id=e.target.id;
 if(id==="lang"){S.lang=e.target.value;DB.set("lang",S.lang);applyI18n()}
-else if(id==="sort"){S.sort=e.target.value;renderStore()}});
+else if(id==="sort"){S.sort=e.target.value;renderStore()}
+else if(id==="imgFile"){var files=Array.prototype.slice.call(e.target.files||[]);var slots=6-S.imgs.length;files=files.slice(0,slots);var pending=files.length;if(!pending)return;files.forEach(function(f){fileToImg(f,function(url){if(url&&S.imgs.length<6)S.imgs.push(url);pending--;if(pending<=0){imgGrid();e.target.value=""}})})}});
 document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;if(S.page!=="store")nav("store");else renderStore()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModals();closeMenu()}});
-/* ---------- boot ---------- */
 try{
 seed();
 var a=S.addr||{};if($("#aName")){$("#aName").value=a.name||"";$("#aPhone").value=a.phone||"";$("#aRegion").value=a.region||"";$("#aCity").value=a.city||"";$("#aBrgy").value=a.brgy||"";$("#aPurok").value=a.purok||"";$("#aLand").value=a.land||""}
